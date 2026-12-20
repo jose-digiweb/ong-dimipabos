@@ -1,0 +1,29 @@
+---
+import HeartHandshake from '@lucide/astro/icons/heart-handshake'
+
+import Button from '@/components/ui/Button.astro'
+import type { Locale } from '@/i18n/config'
+import { createTranslator, localizePath } from '@/i18n/utils'
+import { cn } from '@/lib/utils'
+
+interface Props {
+  locale: Locale
+  text?: string
+  size?: 'default' | 'lg'
+  class?: string
+}
+
+const { locale, text, size = 'lg', class: className } = Astro.props
+const t = createTranslator(locale, 'cta')
+const label = text ?? t('defaultButton')
+---
+
+<Button
+  href={localizePath(locale, '/como-ajudar/doar')}
+  size={size}
+  variant='CTA'
+  class={cn('group flex items-center gap-4', className)}
+>
+  <span>{label}</span>
+  <HeartHandshake class='size-6 group-hover:animate-pulse' aria-hidden='true' />
+</Button>

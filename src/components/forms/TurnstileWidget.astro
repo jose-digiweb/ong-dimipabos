@@ -1,0 +1,20 @@
+---
+import { PUBLIC_TURNSTILE_SITE_KEY } from 'astro:env/client'
+
+interface Props {
+  class?: string
+}
+
+const { class: className } = Astro.props
+---
+
+{PUBLIC_TURNSTILE_SITE_KEY ? (
+  <div
+    data-turnstile-widget
+    data-sitekey={PUBLIC_TURNSTILE_SITE_KEY}
+    class={className}
+  >
+    <div data-turnstile-mount></div>
+    <input type='hidden' name='turnstileToken' value='' />
+  </div>
+) : null}

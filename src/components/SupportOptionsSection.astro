@@ -1,0 +1,60 @@
+---
+import Handshake from '@lucide/astro/icons/handshake'
+import Mail from '@lucide/astro/icons/mail'
+import Users from '@lucide/astro/icons/users'
+
+import SectionDescription from '@/components/section/SectionDescription.astro'
+import SectionTitle from '@/components/section/SectionTitle.astro'
+import Button from '@/components/ui/Button.astro'
+import Card from '@/components/ui/Card.astro'
+import type { Locale } from '@/i18n/config'
+import { createTranslator, localizePath } from '@/i18n/utils'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = createTranslator(locale, 'supportOptions')
+
+const supportOptions = [
+  { key: 'volunteer', href: '/como-ajudar/voluntario' },
+  { key: 'partner', href: '/como-ajudar/parceiros' },
+  { key: 'contact', href: '/contato' },
+] as const
+---
+
+<section class='py-16'>
+  <div class='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+    <div class='mx-auto max-w-3xl rounded-lg border border-border bg-muted/40 px-6 py-5 text-center'>
+      <p class='font-semibold text-foreground text-lg'>{t('statusTitle')}</p>
+    </div>
+
+    <div class='mt-16 text-center'>
+      <SectionTitle>{t('sectionTitle')}</SectionTitle>
+      <SectionDescription>{t('sectionDescription')}</SectionDescription>
+    </div>
+
+    <div class='mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3'>
+      {supportOptions.map(({ key, href }) => (
+        <Card class='flex flex-col p-6'>
+          <div class='mb-4'>
+            {key === 'volunteer' && <Users class='size-8 text-primary' aria-hidden='true' />}
+            {key === 'partner' && <Handshake class='size-8 text-primary' aria-hidden='true' />}
+            {key === 'contact' && <Mail class='size-8 text-primary' aria-hidden='true' />}
+            <h3 class='mt-4 font-semibold text-foreground text-lg'>{t(`${key}Title`)}</h3>
+            <p class='mt-2 text-pretty text-muted-foreground text-sm'>{t(`${key}Body`)}</p>
+          </div>
+
+          <div class='flex-1'></div>
+
+          <div class='pt-4'>
+            <Button href={localizePath(locale, href)} variant='outline'>
+              {t(`${key}Cta`)}
+            </Button>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </div>
+</section>

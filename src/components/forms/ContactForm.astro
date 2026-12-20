@@ -1,0 +1,240 @@
+---
+import Button from '@/components/ui/Button.astro'
+import type { Locale } from '@/i18n/config'
+import { createTranslator } from '@/i18n/utils'
+import { CONTACT_LIMITS, contactErrorCode } from '@/lib/forms/contact-schema'
+import TurnstileWidget from './TurnstileWidget.astro'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = createTranslator(locale, 'contactForm')
+const tCommon = createTranslator(locale, 'common')
+
+const formConfig = {
+  locale,
+  submitLabel: t('submitLabel'),
+  submittingLabel: tCommon('formSubmitting'),
+  errorNetwork: t('errorNetwork'),
+  errors: {
+    name: t('nameError'),
+    email: t('emailError'),
+    subject: t('subjectError'),
+    message: t('messageError'),
+    consent: t('consentError'),
+    [contactErrorCode.VALIDATION]: t('errorValidation'),
+    [contactErrorCode.TURNSTILE]: t('errorTurnstile'),
+    [contactErrorCode.RATE_LIMIT]: t('errorRateLimit'),
+    [contactErrorCode.EMAIL_FAILED]: t('errorEmailFailed'),
+    [contactErrorCode.STORAGE_FAILED]: t('errorStorageFailed'),
+    [contactErrorCode.UNKNOWN]: t('errorUnknown'),
+  },
+}
+---
+
+<form class='space-y-8' novalidate data-contact-form>
+  <script is:inline type='application/json' data-form-config set:html={JSON.stringify(formConfig)} />
+
+  <div
+    hidden
+    role='status'
+    data-form-success
+    class='rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-emerald-900 text-sm'
+  >
+    <p class='font-semibold'>{t('successTitle')}</p>
+    <p class='mt-1'>{t('successBody')}</p>
+  </div>
+
+  <div
+    hidden
+    role='alert'
+    data-form-error
+    class='rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-amber-900 text-sm'
+  ></div>
+
+  <div class='grid gap-2'>
+    <label for='contact-name' class='font-medium text-sm leading-none'>
+      {t('nameLabel')}
+    </label>
+    <input
+      id='contact-name'
+      name='name'
+      type='text'
+      placeholder={t('namePlaceholder')}
+      autocomplete='name'
+      maxlength={CONTACT_LIMITS.NAME_MAX}
+      aria-describedby='contact-name-error'
+      class='flex h-9 w-full rounded-lg border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm'
+    />
+    <p id='contact-name-error' data-error-for='name' hidden class='font-medium text-destructive text-sm'></p>
+  </div>
+
+  <div class='grid gap-2'>
+    <label for='contact-email' class='font-medium text-sm leading-none'>
+      {t('emailLabel')}
+    </label>
+    <input
+      id='contact-email'
+      name='email'
+      type='email'
+      inputmode='email'
+      placeholder={t('emailPlaceholder')}
+      autocomplete='email'
+      maxlength={CONTACT_LIMITS.EMAIL_MAX}
+      aria-describedby='contact-email-error'
+      class='flex h-9 w-full rounded-lg border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm'
+    />
+    <p id='contact-email-error' data-error-for='email' hidden class='font-medium text-destructive text-sm'></p>
+  </div>
+
+  <div class='grid gap-2'>
+    <label for='contact-subject' class='font-medium text-sm leading-none'>
+      {t('subjectLabel')}
+    </label>
+    <input
+      id='contact-subject'
+      name='subject'
+      type='text'
+      placeholder={t('subjectPlaceholder')}
+      autocomplete='off'
+      maxlength={CONTACT_LIMITS.SUBJECT_MAX}
+      aria-describedby='contact-subject-error'
+      class='flex h-9 w-full rounded-lg border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm'
+    />
+    <p id='contact-subject-error' data-error-for='subject' hidden class='font-medium text-destructive text-sm'></p>
+  </div>
+
+  <div class='grid gap-2'>
+    <label for='contact-message' class='font-medium text-sm leading-none'>
+      {t('messageLabel')}
+    </label>
+    <textarea
+      id='contact-message'
+      name='message'
+      placeholder={t('messagePlaceholder')}
+      maxlength={CONTACT_LIMITS.MESSAGE_MAX}
+      aria-describedby='contact-message-error'
+      class='flex min-h-30 w-full resize-none rounded-lg border border-input bg-transparent px-3 py-2 text-base shadow-xs transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm'
+    ></textarea>
+    <p id='contact-message-error' data-error-for='message' hidden class='font-medium text-destructive text-sm'></p>
+  </div>
+
+  <div class='flex flex-row items-start space-x-3'>
+    <input
+      id='contact-consent'
+      name='consent'
+      type='checkbox'
+      aria-describedby='contact-consent-error'
+      class='mt-0.5 size-4 shrink-0 rounded border border-input accent-primary focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/50'
+    />
+    <div class='space-y-1 leading-none'>
+      <label for='contact-consent' class='font-medium text-sm leading-snug'>
+        {t('consentLabel')}
+      </label>
+      <p id='contact-consent-error' data-error-for='consent' hidden class='font-medium text-destructive text-sm'></p>
+    </div>
+  </div>
+
+  <TurnstileWidget />
+
+  <Button type='submit' variant='secondary'>
+    {t('submitLabel')}
+  </Button>
+</form>
+
+<script>
+  import { actions } from 'astro:actions'
+
+  import { captureEvent } from '@/lib/analytics/posthog'
+  import {
+    clearFormFeedback,
+    ensureTurnstileToken,
+    isValidEmail,
+    mapServerErrorMessage,
+    readFormConfig,
+    setSubmittingState,
+    showFieldErrors,
+    showServerError,
+    showSuccessBanner,
+  } from '@/lib/forms/client'
+  import { mountTurnstile } from '@/lib/turnstile-client'
+
+  const CONTACT_LIMITS = {
+    NAME_MIN: 2,
+    SUBJECT_MIN: 2,
+    MESSAGE_MIN: 10,
+  }
+
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    const config = readFormConfig(form)
+    const widgetEl = form.querySelector<HTMLElement>('[data-turnstile-widget]')
+    const turnstile = widgetEl ? mountTurnstile(widgetEl) : null
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault()
+      clearFormFeedback(form)
+
+      const formData = new FormData(form)
+      const name = String(formData.get('name') ?? '').trim()
+      const email = String(formData.get('email') ?? '').trim()
+      const subject = String(formData.get('subject') ?? '').trim()
+      const message = String(formData.get('message') ?? '').trim()
+      const consent = formData.get('consent') === 'on'
+
+      const fieldErrors: Record<string, string> = {}
+      if (name.length < CONTACT_LIMITS.NAME_MIN) fieldErrors.name = config.errors.name
+      if (!isValidEmail(email)) fieldErrors.email = config.errors.email
+      if (subject.length < CONTACT_LIMITS.SUBJECT_MIN) fieldErrors.subject = config.errors.subject
+      if (message.length < CONTACT_LIMITS.MESSAGE_MIN) fieldErrors.message = config.errors.message
+      if (!consent) fieldErrors.consent = config.errors.consent
+
+      if (Object.keys(fieldErrors).length > 0) {
+        showFieldErrors(form, fieldErrors)
+        return
+      }
+
+      const turnstileToken = ensureTurnstileToken(form, turnstile, config)
+      if (turnstileToken === null) return
+
+      setSubmittingState(form, true, config)
+      try {
+        const { data, error } = await actions.forms.contact({
+          name,
+          email,
+          subject,
+          message,
+          consent,
+          locale: config.locale,
+          turnstileToken,
+        })
+
+        if (error) {
+          showServerError(
+            form,
+            error.code === 'BAD_REQUEST' ? config.errors.validation : config.errorNetwork,
+          )
+          turnstile?.reset()
+          return
+        }
+
+        if (data?.ok) {
+          captureEvent('form_submitted', { form: 'contact', locale: config.locale })
+          form.reset()
+          showSuccessBanner(form)
+          turnstile?.reset()
+          return
+        }
+
+        showServerError(form, mapServerErrorMessage(data?.code ?? 'unknown', config))
+        turnstile?.reset()
+      } catch {
+        showServerError(form, config.errorNetwork)
+        turnstile?.reset()
+      } finally {
+        setSubmittingState(form, false, config)
+      }
+    })
+  })
+</script>

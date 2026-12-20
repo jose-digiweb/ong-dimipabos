@@ -1,0 +1,67 @@
+---
+import { locales, type Locale } from '@/i18n/config'
+import { createTranslator, localizePath } from '@/i18n/utils'
+import { cn } from '@/lib/utils'
+
+interface Props {
+  locale: Locale
+  currentPath: string
+  tone?: 'onDark' | 'onLight'
+  class?: string
+}
+
+const { locale, currentPath, tone = 'onDark', class: className } = Astro.props
+const t = createTranslator(locale, 'languageSwitcher')
+
+const toneClasses = {
+  onDark: {
+    container: 'border border-white/20 bg-black/20 backdrop-blur-sm',
+    inactive: 'text-white/90 hover:text-white',
+    active: 'text-primary',
+    indicator: 'bg-white shadow-sm',
+  },
+  onLight: {
+    container: 'border border-foreground/10 bg-foreground/5',
+    inactive: 'text-foreground/60 hover:text-foreground',
+    active: 'text-white',
+    indicator: 'bg-primary shadow-sm',
+  },
+} as const
+
+const styles = toneClasses[tone]
+const activeIndex = locales.indexOf(locale)
+---
+
+<nav
+  aria-label={t('select')}
+  class={cn(
+    'relative inline-flex items-center rounded-full p-0.5 text-xs',
+    styles.container,
+    className,
+  )}
+>
+  <span
+    aria-hidden='true'
+    class={cn(
+      'absolute top-0.5 bottom-0.5 rounded-full transition-transform duration-300 ease-out',
+      styles.indicator,
+    )}
+    style={`width: calc((100% - 0.25rem) / ${locales.length}); transform: translateX(calc(${activeIndex} * 100%));`}
+  ></span>
+  {locales.map((code) => {
+    const isActive = code === locale
+    return (
+      <a
+        href={localizePath(code, currentPath)}
+        hreflang={code}
+        aria-current={isActive ? 'page' : undefined}
+        class={cn(
+          'relative z-10 inline-flex min-w-9 items-center justify-center rounded-full px-3 py-1 font-semibold uppercase tracking-wide transition-colors duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60',
+          isActive ? styles.active : styles.inactive,
+        )}
+      >
+        {code}
+      </a>
+    )
+  })}
+</nav>

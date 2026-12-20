@@ -1,0 +1,89 @@
+---
+import HeroDescription from '@/components/hero/HeroDescription.astro'
+import HeroTitle from '@/components/hero/HeroTitle.astro'
+import HeroTopText from '@/components/hero/HeroTopText.astro'
+import HeroWrapper from '@/components/hero/HeroWrapper.astro'
+import type { Locale } from '@/i18n/config'
+import { createTranslator, localizePath } from '@/i18n/utils'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { buildBreadcrumbSchema } from '@/lib/seo/jsonLd'
+import { buildMetadata } from '@/lib/seo/metadata'
+
+type LegalSection = {
+  id: string
+  title: string
+  paragraphs: readonly string[]
+  list?: readonly string[]
+}
+
+interface Props {
+  locale: Locale
+  namespace: 'cookies' | 'privacyPolicy' | 'terms'
+  path: string
+  breadcrumbKey: string
+  relatedHref: string
+}
+
+const { locale, namespace, path, breadcrumbKey, relatedHref } = Astro.props
+const t = createTranslator(locale, namespace)
+const sections = t.raw<readonly LegalSection[]>('sections')
+
+const metadata = buildMetadata({
+  title: t('metaTitle'),
+  description: t('metaDescription'),
+  path,
+  locale,
+})
+
+const breadcrumbSchema = buildBreadcrumbSchema(
+  [
+    { name: t('breadcrumbHome'), path: '/' },
+    { name: t(breadcrumbKey), path },
+  ],
+  locale,
+)
+---
+
+<BaseLayout locale={locale} currentPath={path} metadata={metadata} jsonLd={[breadcrumbSchema]}>
+  <div class='flex min-h-screen flex-col'>
+    <HeroWrapper class='min-h-0'>
+      <div class='flex flex-col justify-center md:col-span-2'>
+        <HeroTopText>{t('heroTop')}</HeroTopText>
+        <HeroTitle>{t('heroTitle')}</HeroTitle>
+        <HeroDescription>{t('heroDescription')}</HeroDescription>
+        <p class='mt-6 text-muted-foreground text-sm'>
+          <span class='font-semibold'>{t('lastUpdatedLabel')}</span> {t('lastUpdatedValue')}
+        </p>
+      </div>
+    </HeroWrapper>
+
+    <article class='mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 lg:px-8'>
+      {sections.map((section) => (
+        <section id={section.id} class='mb-10'>
+          <h2 class='mb-4 font-semibold text-2xl text-foreground'>{section.title}</h2>
+          {section.paragraphs.map((paragraph) => (
+            <p class='mb-4 text-foreground/80 leading-relaxed'>{paragraph}</p>
+          ))}
+          {section.list && (
+            <ul class='ml-6 list-disc space-y-2 text-foreground/80'>
+              {section.list.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
+
+      <p class='mt-12 border-border border-t pt-6 text-muted-foreground text-sm'>
+        {t('relatedText')}{' '}
+        <a
+          href={localizePath(locale, relatedHref)}
+          class='text-primary underline underline-offset-4'
+        >
+          {t('relatedLinkLabel')}
+        </a>
+        .
+      </p>
+    </article>
+  </div>
+</BaseLayout>

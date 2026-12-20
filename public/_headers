@@ -1,0 +1,10 @@
+/icon.png
+  Cache-Control: public, max-age=31536000, immutable
+/apple-icon.png
+  Cache-Control: public, max-age=31536000, immutable
+/opengraph-image.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/twitter-image.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/favicon.ico
+  Cache-Control: public, max-age=31536000, immutable

@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+import Building from '@lucide/astro/icons/building'
+import Eye from '@lucide/astro/icons/eye'
+import GraduationCap from '@lucide/astro/icons/graduation-cap'
+import Hammer from '@lucide/astro/icons/hammer'
+import Handshake from '@lucide/astro/icons/handshake'
+import Heart from '@lucide/astro/icons/heart'
+import HeartHandshake from '@lucide/astro/icons/heart-handshake'
+import House from '@lucide/astro/icons/house'
+import UserPlus from '@lucide/astro/icons/user-plus'
+import Users from '@lucide/astro/icons/users'
+import Wallet from '@lucide/astro/icons/wallet'
+
+import { cn } from '@/lib/utils'
+
+export type HeroCardVariant = 'home' | 'sobre' | 'projetos' | 'contato' | 'ajudar'
+
+const heroCardImageAlt: Record<HeroCardVariant, string> = {
+  home: 'Crianças e jovens da Guiné-Bissau apoiados pelos projetos da DI MI PA BÔS',
+  sobre: 'Equipa da DI MI PA BÔS em missão na Guiné-Bissau',
+  projetos: 'Beneficiários dos projetos sociais da DI MI PA BÔS na Guiné-Bissau',
+  contato: 'Voluntários da DI MI PA BÔS em contacto com a comunidade local',
+  ajudar: 'Comunidade transformada pelo apoio dos doadores da DI MI PA BÔS',
+}
+
+interface Props {
+  variant?: HeroCardVariant
+  title: string
+  image: ImageMetadata
+  class?: string
+  imageClass?: string
+}
+
+const { variant = 'home', title, image, class: className, imageClass } = Astro.props
+---
+
+<div class={cn('z-10 max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl', className)}>
+  <div class='relative aspect-video w-full'>
+    <Image
+      src={image}
+      alt={heroCardImageAlt[variant]}
+      width={640}
+      height={360}
+      loading='eager'
+      class={cn('h-full w-full object-cover', imageClass)}
+    />
+  </div>
+  <div class='p-8'>
+    <h2 class='font-bold text-xl'>{title}</h2>
+    <p class='mt-2 text-muted-foreground'>
+      <slot />
+    </p>
+
+    {variant === 'home' && (
+      <div class='mt-6 flex gap-4'>
+        <div class='flex size-12 items-center justify-center rounded-full bg-primary/10'>
+          <House class='size-6 text-primary' aria-hidden='true' />
+        </div>
+        <div class='flex size-12 items-center justify-center rounded-full bg-secondary/10'>
+          <Heart class='size-6 text-secondary' aria-hidden='true' />
+        </div>
+        <div class='flex size-12 items-center justify-center rounded-full bg-accent/10'>
+          <Users class='size-6 text-accent-foreground' aria-hidden='true' />
+        </div>
+      </div>
+    )}
+    {variant === 'sobre' && (
+      <div class='mt-6 flex gap-4'>
+        <div class='flex size-12 items-center justify-center rounded-full bg-primary/10'>
+          <Heart class='size-6 text-primary' aria-hidden='true' />
+        </div>
+        <div class='flex size-12 items-center justify-center rounded-full bg-secondary/10'>
+          <Handshake class='size-6 text-secondary' aria-hidden='true' />
+        </div>
+        <div class='flex size-12 items-center justify-center rounded-full bg-accent/10'>
+          <Eye class='size-6 text-accent-foreground' aria-hidden='true' />
+        </div>
+      </div>
+    )}
+    {variant === 'projetos' && (
+      <div class='mt-6 flex gap-4'>
+        <div class='flex size-12 items-center justify-center rounded-full bg-primary/10'>
+          <Hammer class='size-6 text-primary' aria-hidden='true' />
+        </div>
+        <div class='flex size-12 items-center justify-center rounded-full bg-secondary/10'>
+          <HeartHandshake class='size-6 text-secondary' aria-hidden='true' />
+        </div>
+        <div class='flex size-12 items-center justify-center rounded-full bg-accent/10'>
+          <GraduationCap class='size-6 text-accent-foreground' aria-hidden='true' />
+        </div>
+      </div>
+    )}
+    {variant === 'ajudar' && (
+      <div class='mt-6 flex gap-4'>
+        <div class='flex size-12 items-center justify-center rounded-full bg-primary/10'>
+          <Wallet class='size-6 text-primary' aria-hidden='true' />
+        </div>
+        <div class='flex size-12 items-center justify-center rounded-full bg-secondary/10'>
+          <UserPlus class='size-6 text-secondary' aria-hidden='true' />
+        </div>
+        <div class='flex size-12 items-center justify-center rounded-full bg-accent/10'>
+          <Building class='size-6 text-accent-foreground' aria-hidden='true' />
+        </div>
+      </div>
+    )}
+  </div>
+</div>

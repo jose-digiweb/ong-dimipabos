@@ -1,0 +1,21 @@
+---
+import LegalPage from '@/components/LegalPage.astro'
+import type { Locale } from '@/i18n/config'
+import { getLocaleStaticPaths } from '@/i18n/utils'
+
+export const getStaticPaths = getLocaleStaticPaths
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+---
+
+<LegalPage
+  locale={locale}
+  namespace='terms'
+  path='/termos'
+  breadcrumbKey='breadcrumbTerms'
+  relatedHref='/politica-de-privacidade'
+/>

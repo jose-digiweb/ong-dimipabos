@@ -1,0 +1,69 @@
+---
+import projHabitacao from '@/assets/projectos/proj_habitacao.webp'
+import CTASection from '@/components/cta/CTASection.astro'
+import HeroCard from '@/components/hero/HeroCard.astro'
+import HeroCardSection from '@/components/hero/HeroCardSection.astro'
+import HeroDescription from '@/components/hero/HeroDescription.astro'
+import HeroSubtitle from '@/components/hero/HeroSubtitle.astro'
+import HeroTitle from '@/components/hero/HeroTitle.astro'
+import HeroTopText from '@/components/hero/HeroTopText.astro'
+import HeroWrapper from '@/components/hero/HeroWrapper.astro'
+import SupportOptionsSection from '@/components/SupportOptionsSection.astro'
+import type { Locale } from '@/i18n/config'
+import { createTranslator, getLocaleStaticPaths } from '@/i18n/utils'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { buildBreadcrumbSchema } from '@/lib/seo/jsonLd'
+import { buildMetadata } from '@/lib/seo/metadata'
+
+export const getStaticPaths = getLocaleStaticPaths
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = createTranslator(locale, 'donatePage')
+
+const metadata = buildMetadata({
+  title: t('metaTitle'),
+  description: t('metaDescription'),
+  path: '/como-ajudar/doar',
+  locale,
+})
+
+const breadcrumbSchema = buildBreadcrumbSchema(
+  [
+    { name: t('breadcrumbHome'), path: '/' },
+    { name: t('breadcrumbDonate'), path: '/como-ajudar/doar' },
+  ],
+  locale,
+)
+---
+
+<BaseLayout
+  locale={locale}
+  currentPath='/como-ajudar/doar'
+  metadata={metadata}
+  jsonLd={[breadcrumbSchema]}
+>
+  <div class='flex min-h-dvh flex-col'>
+    <HeroWrapper>
+      <div class='flex flex-col justify-center'>
+        <HeroTopText>{t('heroTop')}</HeroTopText>
+        <HeroTitle>{t('heroTitle')}</HeroTitle>
+        <HeroSubtitle>{t('heroSubtitle')}</HeroSubtitle>
+        <HeroDescription>{t('heroDescription')}</HeroDescription>
+      </div>
+
+      <HeroCardSection>
+        <HeroCard variant='ajudar' title={t('cardTitle')} image={projHabitacao}>
+          {t('cardBody')}
+        </HeroCard>
+      </HeroCardSection>
+    </HeroWrapper>
+
+    <SupportOptionsSection locale={locale} />
+
+    <CTASection locale={locale} class='border-b' />
+  </div>
+</BaseLayout>

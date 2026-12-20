@@ -1,0 +1,84 @@
+---
+import { Font } from 'astro:assets'
+
+import Footer from '@/components/layout/Footer.astro'
+import Header from '@/components/layout/Header.astro'
+import type { Locale } from '@/i18n/config'
+import { SITE_KEYWORDS } from '@/lib/seo/constants'
+import { buildOrganizationSchema, buildWebsiteSchema } from '@/lib/seo/jsonLd'
+import type { PageMetadata } from '@/lib/seo/metadata'
+import '@/styles/globals.css'
+
+interface Props {
+  locale: Locale
+  currentPath: string
+  metadata: PageMetadata
+  jsonLd?: readonly Record<string, unknown>[]
+  isHome?: boolean
+}
+
+const { locale, currentPath, metadata, jsonLd = [], isHome = false } = Astro.props
+const documentTitle = isHome ? metadata.title : metadata.fullTitle
+const allSchemas = [buildOrganizationSchema(), buildWebsiteSchema(locale), ...jsonLd]
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset='utf-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1' />
+    <Font cssVariable='--font-inter' preload />
+
+    <title>{documentTitle}</title>
+    <meta name='description' content={metadata.description} />
+    <meta name='keywords' content={SITE_KEYWORDS.join(', ')} />
+    <link rel='canonical' href={metadata.canonicalUrl} />
+
+    {metadata.alternates.map((alt) => (
+      <link rel='alternate' hreflang={alt.hreflang} href={alt.href} />
+    ))}
+
+    <meta property='og:type' content={metadata.openGraph.type} />
+    <meta property='og:locale' content={metadata.openGraph.locale} />
+    <meta property='og:url' content={metadata.openGraph.url} />
+    <meta property='og:site_name' content={metadata.openGraph.siteName} />
+    <meta property='og:title' content={metadata.openGraph.title} />
+    <meta property='og:description' content={metadata.openGraph.description} />
+    <meta property='og:image' content={metadata.openGraph.image} />
+    {metadata.openGraph.imageWidth && (
+      <meta property='og:image:width' content={String(metadata.openGraph.imageWidth)} />
+    )}
+    {metadata.openGraph.imageHeight && (
+      <meta property='og:image:height' content={String(metadata.openGraph.imageHeight)} />
+    )}
+    {metadata.openGraph.imageAlt && (
+      <meta property='og:image:alt' content={metadata.openGraph.imageAlt} />
+    )}
+
+    <meta name='twitter:card' content={metadata.twitter.card} />
+    <meta name='twitter:title' content={metadata.twitter.title} />
+    <meta name='twitter:description' content={metadata.twitter.description} />
+    <meta name='twitter:image' content={metadata.twitter.image} />
+
+    <link rel='icon' href='/favicon.ico' sizes='any' />
+    <link rel='icon' type='image/png' href='/icon.png' />
+    <link rel='apple-touch-icon' href='/apple-icon.png' />
+    <link rel='manifest' href='/manifest.webmanifest' />
+
+    {allSchemas.map((schema) => (
+      <script is:inline type='application/ld+json' set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <Header locale={locale} currentPath={currentPath} />
+    <main class='overflow-hidden'>
+      <slot />
+    </main>
+    <Footer locale={locale} />
+
+    <script>
+      import { initPostHog } from '@/lib/analytics/posthog'
+      initPostHog()
+    </script>
+  </body>
+</html>

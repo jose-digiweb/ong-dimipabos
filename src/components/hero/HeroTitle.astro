@@ -1,0 +1,18 @@
+---
+import { cn } from '@/lib/utils'
+
+interface Props {
+  class?: string
+}
+
+const { class: className } = Astro.props
+---
+
+<h1
+  class={cn(
+    'mt-6 text-pretty font-bold text-4xl text-foreground tracking-tight sm:text-5xl md:text-6xl',
+    className,
+  )}
+>
+  <slot />
+</h1>

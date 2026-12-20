@@ -1,0 +1,306 @@
+---
+import { Image } from 'astro:assets'
+import ChevronDown from '@lucide/astro/icons/chevron-down'
+import Menu from '@lucide/astro/icons/menu'
+import X from '@lucide/astro/icons/x'
+
+import logoImage from '@/assets/dimipabos_logo.webp'
+import CTAButton from '@/components/cta/CTAButton.astro'
+import type { Locale } from '@/i18n/config'
+import { createTranslator, localizePath } from '@/i18n/utils'
+import { cn } from '@/lib/utils'
+import LanguageSwitcher from './LanguageSwitcher.astro'
+
+interface Props {
+  locale: Locale
+  currentPath: string
+}
+
+const { locale, currentPath } = Astro.props
+const tNav = createTranslator(locale, 'nav')
+const tHeader = createTranslator(locale, 'header')
+
+const helpItems = [
+  {
+    name: tNav('donate.label'),
+    href: '/como-ajudar/doar',
+    description: tNav('donate.description'),
+  },
+  {
+    name: tNav('volunteer.label'),
+    href: '/como-ajudar/voluntario',
+    description: tNav('volunteer.description'),
+  },
+  {
+    name: tNav('partner.label'),
+    href: '/como-ajudar/parceiros',
+    description: tNav('partner.description'),
+  },
+] as const
+
+const isActive = (href: string) => currentPath === href
+const isHelpActive = helpItems.some((item) => currentPath === item.href)
+---
+
+<header class='sticky top-0 z-50 w-full bg-primary drop-shadow-md' data-site-header>
+  <nav class='mx-auto flex max-w-7xl items-center justify-between p-4 lg:px-8' aria-label='Global'>
+    <div class='flex rounded-full drop-shadow-md'>
+      <a
+        href={localizePath(locale, '/')}
+        class='rounded-full font-bold text-white text-xl drop-shadow-md'
+      >
+        <Image
+          src={logoImage}
+          alt={tHeader('logoAlt')}
+          width={50}
+          height={50}
+          loading='eager'
+          class='rounded-full drop-shadow-md'
+        />
+      </a>
+    </div>
+
+    <div class='hidden items-center gap-x-8 lg:flex'>
+      <a
+        href={localizePath(locale, '/')}
+        class={cn(
+          'font-semibold text-base text-white leading-6 decoration-secondary underline-offset-4 transition-colors hover:underline',
+          { underline: isActive('/') },
+        )}
+      >
+        {tNav('home')}
+      </a>
+      <a
+        href={localizePath(locale, '/sobre')}
+        class={cn(
+          'font-semibold text-base text-white leading-6 decoration-secondary underline-offset-4 transition-colors hover:underline',
+          { underline: isActive('/sobre') },
+        )}
+      >
+        {tNav('about')}
+      </a>
+      <a
+        href={localizePath(locale, '/projetos')}
+        class={cn(
+          'font-semibold text-base text-white leading-6 decoration-secondary underline-offset-4 transition-colors hover:underline',
+          { underline: isActive('/projetos') },
+        )}
+      >
+        {tNav('projects')}
+      </a>
+
+      <div class='relative' data-nav-dropdown>
+        <button
+          type='button'
+          aria-expanded='false'
+          aria-haspopup='true'
+          data-nav-dropdown-trigger
+          class={cn(
+            'inline-flex cursor-pointer items-center gap-1 bg-transparent font-semibold text-base text-white leading-6 decoration-secondary underline-offset-4 transition-colors hover:underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white/60',
+            { underline: isHelpActive },
+          )}
+        >
+          <span>{tNav('help')}</span>
+          <ChevronDown class='size-4 transition-transform duration-200' data-nav-dropdown-chevron aria-hidden='true' />
+        </button>
+
+        <div
+          hidden
+          data-nav-dropdown-menu
+          class='-translate-x-1/2 absolute top-full left-1/2 z-50 mt-3 w-75 rounded-xl border border-border bg-popover p-2 text-popover-foreground shadow-lg'
+        >
+          <ul class='grid gap-1'>
+            {helpItems.map((child) => (
+              <li>
+                <a
+                  href={localizePath(locale, child.href)}
+                  class={cn(
+                    'flex flex-col items-start gap-1 rounded-lg px-3 py-2.5 transition-colors hover:bg-muted',
+                    { 'bg-muted': isActive(child.href) },
+                  )}
+                >
+                  <span class='font-medium text-foreground text-sm'>{child.name}</span>
+                  <span class='text-muted-foreground text-xs leading-snug'>{child.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <a
+        href={localizePath(locale, '/contato')}
+        class={cn(
+          'font-semibold text-base text-white leading-6 decoration-secondary underline-offset-4 transition-colors hover:underline',
+          { underline: isActive('/contato') },
+        )}
+      >
+        {tNav('contact')}
+      </a>
+    </div>
+
+    <div class='flex items-center gap-4'>
+      <div class='hidden lg:flex'>
+        <LanguageSwitcher locale={locale} currentPath={currentPath} />
+      </div>
+      <div class='flex'>
+        <CTAButton locale={locale} size='default' />
+      </div>
+
+      <div class='flex lg:hidden'>
+        <button
+          type='button'
+          data-mobile-menu-open
+          aria-expanded='false'
+          aria-controls='mobile-nav-drawer'
+          class='inline-flex cursor-pointer items-center justify-center rounded-md text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white/60'
+        >
+          <span class='sr-only'>{tHeader('menuToggle')}</span>
+          <Menu class='size-10' aria-hidden='true' />
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<dialog
+  id='mobile-nav-drawer'
+  aria-label={tHeader('mobileMenuTitle')}
+  class='m-0 ml-auto h-dvh max-h-dvh w-full max-w-sm bg-slate-50 p-6 text-foreground shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-xs'
+>
+  <div class='flex items-center justify-between'>
+    <span class='sr-only'>{tHeader('mobileMenuDescription')}</span>
+    <button
+      type='button'
+      data-mobile-menu-close
+      class='ml-auto inline-flex size-10 cursor-pointer items-center justify-center rounded-md text-foreground hover:bg-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60'
+    >
+      <span class='sr-only'>Close</span>
+      <X class='size-6' aria-hidden='true' />
+    </button>
+  </div>
+
+  <div class='mt-4 flow-root'>
+    <div class='divide-y'>
+      <div class='space-y-2 pb-6'>
+        <a
+          href={localizePath(locale, '/')}
+          class={cn('-mx-3 block rounded-md px-3 py-2 font-semibold text-base text-foreground leading-7', {
+            'bg-blue-50 text-primary shadow-xs': isActive('/'),
+          })}
+        >
+          {tNav('home')}
+        </a>
+        <a
+          href={localizePath(locale, '/sobre')}
+          class={cn('-mx-3 block rounded-md px-3 py-2 font-semibold text-base text-foreground leading-7', {
+            'bg-blue-50 text-primary shadow-xs': isActive('/sobre'),
+          })}
+        >
+          {tNav('about')}
+        </a>
+        <a
+          href={localizePath(locale, '/projetos')}
+          class={cn('-mx-3 block rounded-md px-3 py-2 font-semibold text-base text-foreground leading-7', {
+            'bg-blue-50 text-primary shadow-xs': isActive('/projetos'),
+          })}
+        >
+          {tNav('projects')}
+        </a>
+
+        <div class='space-y-1'>
+          <p
+            class={cn('-mx-3 px-3 py-2 font-semibold text-base text-muted-foreground leading-7', {
+              'text-primary': isHelpActive,
+            })}
+          >
+            {tNav('help')}
+          </p>
+          {helpItems.map((child) => (
+            <a
+              href={localizePath(locale, child.href)}
+              class={cn('-mx-3 block rounded-md px-6 py-2 font-medium text-base text-foreground leading-7', {
+                'bg-blue-50 text-primary shadow-xs': isActive(child.href),
+              })}
+            >
+              {child.name}
+            </a>
+          ))}
+        </div>
+
+        <a
+          href={localizePath(locale, '/contato')}
+          class={cn('-mx-3 block rounded-md px-3 py-2 font-semibold text-base text-foreground leading-7', {
+            'bg-blue-50 text-primary shadow-xs': isActive('/contato'),
+          })}
+        >
+          {tNav('contact')}
+        </a>
+      </div>
+
+      <div class='space-y-4 py-6'>
+        <LanguageSwitcher locale={locale} currentPath={currentPath} tone='onLight' />
+        <CTAButton locale={locale} class='w-full' />
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dropdown = document.querySelector<HTMLElement>('[data-nav-dropdown]')
+  const trigger = dropdown?.querySelector<HTMLButtonElement>('[data-nav-dropdown-trigger]')
+  const menu = dropdown?.querySelector<HTMLElement>('[data-nav-dropdown-menu]')
+  const chevron = dropdown?.querySelector<HTMLElement>('[data-nav-dropdown-chevron]')
+
+  const setDropdownOpen = (open: boolean) => {
+    if (!trigger || !menu) return
+    trigger.setAttribute('aria-expanded', String(open))
+    menu.hidden = !open
+    chevron?.classList.toggle('rotate-180', open)
+  }
+
+  trigger?.addEventListener('click', (event) => {
+    event.stopPropagation()
+    const isOpen = trigger.getAttribute('aria-expanded') === 'true'
+    setDropdownOpen(!isOpen)
+  })
+
+  document.addEventListener('click', (event) => {
+    if (dropdown && !dropdown.contains(event.target as Node)) {
+      setDropdownOpen(false)
+    }
+  })
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      setDropdownOpen(false)
+    }
+  })
+
+  const drawer = document.getElementById('mobile-nav-drawer') as HTMLDialogElement | null
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-mobile-menu-open]')
+  const closeBtn = drawer?.querySelector<HTMLButtonElement>('[data-mobile-menu-close]')
+
+  openBtn?.addEventListener('click', () => {
+    drawer?.showModal()
+    openBtn.setAttribute('aria-expanded', 'true')
+  })
+
+  closeBtn?.addEventListener('click', () => {
+    drawer?.close()
+  })
+
+  drawer?.addEventListener('close', () => {
+    openBtn?.setAttribute('aria-expanded', 'false')
+  })
+
+  drawer?.addEventListener('click', (event) => {
+    if (event.target === drawer) {
+      drawer.close()
+    }
+  })
+
+  drawer?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => drawer.close())
+  })
+</script>

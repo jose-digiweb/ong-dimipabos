@@ -1,0 +1,29 @@
+---
+import Button from '@/components/ui/Button.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { buildMetadata } from '@/lib/seo/metadata'
+
+const metadata = buildMetadata({
+  title: 'Página não encontrada',
+  description: 'A página que procura não existe ou foi movida.',
+  path: '/404',
+  locale: 'pt',
+})
+---
+
+<BaseLayout locale='pt' currentPath='/404' metadata={metadata}>
+  <section class='mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center px-4 py-24 text-center sm:px-6 lg:px-8'>
+    <p class='font-semibold text-primary text-sm uppercase tracking-wide'>404</p>
+    <h1 class='mt-4 text-balance font-bold text-3xl text-foreground tracking-tight sm:text-4xl'>
+      Página não encontrada
+    </h1>
+    <p class='mt-4 max-w-prose text-pretty text-muted-foreground'>
+      O endereço que tentou aceder não existe ou foi movido. Pode voltar à página inicial ou
+      explorar os nossos projetos.
+    </p>
+    <div class='mt-8 flex flex-wrap justify-center gap-4'>
+      <Button href='/' size='lg'>Voltar ao início</Button>
+      <Button href='/projetos' size='lg' variant='outline'>Ver projetos</Button>
+    </div>
+  </section>
+</BaseLayout>

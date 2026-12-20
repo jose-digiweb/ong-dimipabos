@@ -11,5 +11,18 @@
   "arrowParens": "always",
   "bracketSameLine": false,
   "bracketSpacing": true,
-  "ignorePatterns": [".next", ".agents", "dist", "build", "coverage", ".cache", "drizzle"]
+  "ignorePatterns": [
+    ".astro",
+    ".cf",
+    ".cloudflare",
+    ".wrangler",
+    ".next",
+    ".open-next",
+    ".agents",
+    "dist",
+    "build",
+    "coverage",
+    ".cache",
+    "drizzle"
+  ]
 }

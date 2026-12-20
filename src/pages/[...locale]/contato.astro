@@ -1,0 +1,208 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right'
+import Mail from '@lucide/astro/icons/mail'
+import MapPin from '@lucide/astro/icons/map-pin'
+import MessageCircle from '@lucide/astro/icons/message-circle'
+import Phone from '@lucide/astro/icons/phone'
+
+import CTASection from '@/components/cta/CTASection.astro'
+import ContactForm from '@/components/forms/ContactForm.astro'
+import HeroCardSection from '@/components/hero/HeroCardSection.astro'
+import HeroDescription from '@/components/hero/HeroDescription.astro'
+import HeroTitle from '@/components/hero/HeroTitle.astro'
+import HeroTopText from '@/components/hero/HeroTopText.astro'
+import HeroWrapper from '@/components/hero/HeroWrapper.astro'
+import SectionDescription from '@/components/section/SectionDescription.astro'
+import SectionTitle from '@/components/section/SectionTitle.astro'
+import Button from '@/components/ui/Button.astro'
+import Card from '@/components/ui/Card.astro'
+import type { Locale } from '@/i18n/config'
+import { createTranslator, getLocaleStaticPaths, localizePath } from '@/i18n/utils'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { buildBreadcrumbSchema, buildContactPageSchema } from '@/lib/seo/jsonLd'
+import { buildMetadata } from '@/lib/seo/metadata'
+
+export const getStaticPaths = getLocaleStaticPaths
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = createTranslator(locale, 'contact')
+
+const contactDetails = {
+  EMAIL: 'contato@dimipabos.org',
+  PHONE: '+31 631 791 165',
+  WHATSAPP: 'https://wa.me/31631791165',
+  FACEBOOK: 'https://www.facebook.com/profile.php?id=100090763747200',
+} as const
+
+const heroEntries = [
+  { key: 'email', iconBg: 'bg-primary/10', iconColor: 'text-primary', label: t('heroEmailLabel'), value: contactDetails.EMAIL },
+  { key: 'phone', iconBg: 'bg-secondary/10', iconColor: 'text-secondary', label: t('heroPhoneLabel'), value: contactDetails.PHONE },
+  { key: 'address', iconBg: 'bg-accent/10', iconColor: 'text-accent-foreground', label: t('heroAddressLabel'), value: t('heroAddressValue') },
+] as const
+
+const otherEntries = [
+  { key: 'email', title: t('emailTitle'), value: contactDetails.EMAIL },
+  { key: 'phone', title: t('phoneTitle'), value: contactDetails.PHONE },
+  { key: 'address', title: t('addressTitle'), value: t('addressValue') },
+] as const
+
+const metadata = buildMetadata({
+  title: t('metaTitle'),
+  description: t('metaDescription'),
+  path: '/contato',
+  locale,
+})
+
+const jsonLdData = [
+  buildBreadcrumbSchema(
+    [
+      { name: t('breadcrumbHome'), path: '/' },
+      { name: t('breadcrumbContact'), path: '/contato' },
+    ],
+    locale,
+  ),
+  buildContactPageSchema({
+    name: t('breadcrumbContact'),
+    description: t('metaDescription'),
+    path: '/contato',
+    locale,
+  }),
+]
+---
+
+<BaseLayout locale={locale} currentPath='/contato' metadata={metadata} jsonLd={jsonLdData}>
+  <div class='flex min-h-screen flex-col'>
+    <HeroWrapper>
+      <div class='flex flex-col justify-center'>
+        <HeroTopText>{t('heroTop')}</HeroTopText>
+        <HeroTitle>
+          {t('heroTitlePrefix')}{' '}
+          <span class='relative whitespace-nowrap'>
+            <span class='relative text-primary'>{t('heroTitleHighlight')}</span>
+          </span>
+        </HeroTitle>
+        <HeroDescription>{t('heroDescription')}</HeroDescription>
+
+        <div class='mt-8 flex flex-col gap-4 sm:flex-row'>
+          <Button
+            href={localizePath(locale, '/contato#enviar-mensagem')}
+            size='lg'
+            variant='CTA'
+          >
+            {t('ctaMessage')}
+            <ArrowRight class='ml-2 size-4' aria-hidden='true' />
+          </Button>
+          <Button
+            href={contactDetails.WHATSAPP}
+            target='_blank'
+            rel='noopener noreferrer'
+            aria-label={t('ariaWhatsapp')}
+            size='lg'
+            variant='outline'
+            class='hover:text-secondary'
+          >
+            {t('ctaWhatsapp')}
+          </Button>
+        </div>
+      </div>
+
+      <HeroCardSection>
+        <div class='relative rounded-2xl bg-white p-8 shadow-2xl'>
+          <div class='grid gap-6'>
+            {heroEntries.map((entry) => (
+              <div class='flex items-center gap-4'>
+                <div class={`flex size-12 items-center justify-center rounded-full ${entry.iconBg}`}>
+                  {entry.key === 'email' && <Mail class={`size-6 ${entry.iconColor}`} aria-hidden='true' />}
+                  {entry.key === 'phone' && <Phone class={`size-6 ${entry.iconColor}`} aria-hidden='true' />}
+                  {entry.key === 'address' && <MapPin class={`size-6 ${entry.iconColor}`} aria-hidden='true' />}
+                </div>
+                <div>
+                  <p class='font-medium'>{entry.label}</p>
+                  <p class='text-muted-foreground text-sm'>{entry.value}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </HeroCardSection>
+    </HeroWrapper>
+
+    <section id='enviar-mensagem' class='scroll-mt-8 py-16'>
+      <div class='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+        <div class='grid gap-12 lg:grid-cols-2'>
+          <div>
+            <SectionTitle>{t('formTitle')}</SectionTitle>
+            <SectionDescription class='mx-0'>{t('formDescription')}</SectionDescription>
+            <div class='mt-8'>
+              <ContactForm locale={locale} />
+            </div>
+          </div>
+
+          <div>
+            <h2 class='font-bold text-2xl text-foreground tracking-tight'>{t('otherTitle')}</h2>
+            <div class='mt-8 space-y-8'>
+              {otherEntries.map((entry) => (
+                <Card class='flex items-start gap-4 p-6'>
+                  {entry.key === 'email' && <Mail class='size-6 shrink-0 text-secondary' aria-hidden='true' />}
+                  {entry.key === 'phone' && <Phone class='size-6 shrink-0 text-secondary' aria-hidden='true' />}
+                  {entry.key === 'address' && <MapPin class='size-6 shrink-0 text-secondary' aria-hidden='true' />}
+                  <div>
+                    <h3 class='font-semibold'>{entry.title}</h3>
+                    <p class='mt-1 text-muted-foreground'>{entry.value}</p>
+                  </div>
+                </Card>
+              ))}
+
+              <div class='space-y-4'>
+                <h3 class='font-semibold'>{t('socialTitle')}</h3>
+                <div class='flex gap-4'>
+                  <Button
+                    href={contactDetails.FACEBOOK}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    aria-label={t('ariaFacebook')}
+                    variant='outline'
+                    size='icon'
+                    class='hover:text-secondary'
+                  >
+                    <svg
+                      class='size-6'
+                      viewBox='0 0 24 24'
+                      fill='none'
+                      stroke='currentColor'
+                      stroke-width='2'
+                      stroke-linecap='round'
+                      stroke-linejoin='round'
+                      aria-hidden='true'
+                    >
+                      <path d='M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z' />
+                    </svg>
+                    <span class='sr-only'>{t('ariaFacebook')}</span>
+                  </Button>
+                  <Button
+                    href={contactDetails.WHATSAPP}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    aria-label={t('ariaWhatsapp')}
+                    variant='outline'
+                    size='icon'
+                    class='hover:text-secondary'
+                  >
+                    <MessageCircle class='size-6' aria-hidden='true' />
+                    <span class='sr-only'>{t('ariaWhatsapp')}</span>
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <CTASection locale={locale} class='border-b' />
+  </div>
+</BaseLayout>

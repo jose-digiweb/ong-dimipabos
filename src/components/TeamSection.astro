@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets'
+
+import cesaltinaImage from '@/assets/team/cesaltina.webp'
+import SectionDescription from '@/components/section/SectionDescription.astro'
+import SectionTitle from '@/components/section/SectionTitle.astro'
+import Card from '@/components/ui/Card.astro'
+import type { Locale } from '@/i18n/config'
+import { createTranslator } from '@/i18n/utils'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = createTranslator(locale, 'team')
+
+const teamMembers = [
+  {
+    key: 'cesaltina',
+    name: 'Cesaltina Pereira',
+    image: cesaltinaImage,
+  },
+] as const
+---
+
+<section class='bg-slate-50 py-16'>
+  <div class='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+    <div class='text-center'>
+      <SectionTitle>{t('sectionTitle')}</SectionTitle>
+      <SectionDescription>{t('sectionDescription')}</SectionDescription>
+    </div>
+
+    <div class='mt-16 flex flex-wrap justify-center gap-8'>
+      {teamMembers.map((member) => (
+        <Card class='w-full max-w-sm'>
+          <div class='flex flex-col items-center px-6 py-8 text-center'>
+            <div class='relative mb-6 size-36 overflow-hidden rounded-full ring-4 ring-primary/10'>
+              <Image
+                src={member.image}
+                alt={member.name}
+                width={144}
+                height={144}
+                class='h-full w-full object-cover'
+              />
+            </div>
+
+            <h3 class='font-bold text-foreground text-xl'>{member.name}</h3>
+            <p class='mt-1 font-medium text-primary text-sm uppercase tracking-wide'>
+              {t(`members.${member.key}.role`)}
+            </p>
+            <p class='mt-4 text-pretty text-muted-foreground text-sm leading-relaxed'>
+              {t(`members.${member.key}.description`)}
+            </p>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </div>
+</section>

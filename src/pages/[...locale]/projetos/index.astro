@@ -1,0 +1,94 @@
+---
+import projReab from '@/assets/projectos/proj_reab.webp'
+import CTAButton from '@/components/cta/CTAButton.astro'
+import CTASection from '@/components/cta/CTASection.astro'
+import HeroCard from '@/components/hero/HeroCard.astro'
+import HeroCardSection from '@/components/hero/HeroCardSection.astro'
+import HeroDescription from '@/components/hero/HeroDescription.astro'
+import HeroSubtitle from '@/components/hero/HeroSubtitle.astro'
+import HeroTitle from '@/components/hero/HeroTitle.astro'
+import HeroTopText from '@/components/hero/HeroTopText.astro'
+import HeroWrapper from '@/components/hero/HeroWrapper.astro'
+import ProjectCard from '@/components/projects/ProjectCard.astro'
+import SectionDescription from '@/components/section/SectionDescription.astro'
+import SectionTitle from '@/components/section/SectionTitle.astro'
+import Button from '@/components/ui/Button.astro'
+import type { Locale } from '@/i18n/config'
+import { createTranslator, getLocaleStaticPaths, localizePath } from '@/i18n/utils'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { projects } from '@/lib/data'
+import { buildBreadcrumbSchema } from '@/lib/seo/jsonLd'
+import { buildMetadata } from '@/lib/seo/metadata'
+
+export const getStaticPaths = getLocaleStaticPaths
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = createTranslator(locale, 'projectsHub')
+
+const metadata = buildMetadata({
+  title: t('metaTitle'),
+  description: t('metaDescription'),
+  path: '/projetos',
+  locale,
+})
+
+const breadcrumbSchema = buildBreadcrumbSchema(
+  [
+    { name: t('breadcrumbHome'), path: '/' },
+    { name: t('breadcrumbProjects'), path: '/projetos' },
+  ],
+  locale,
+)
+---
+
+<BaseLayout locale={locale} currentPath='/projetos' metadata={metadata} jsonLd={[breadcrumbSchema]}>
+  <div class='flex min-h-screen flex-col'>
+    <HeroWrapper>
+      <div class='flex flex-col justify-center'>
+        <HeroTopText>{t('heroTop')}</HeroTopText>
+        <HeroTitle>{t('heroTitle')}</HeroTitle>
+        <HeroSubtitle>{t('heroSubtitle')}</HeroSubtitle>
+        <HeroDescription>{t('heroDescription')}</HeroDescription>
+
+        <div class='mt-8 flex flex-col gap-4 sm:flex-row'>
+          <CTAButton locale={locale} text={t('ctaSupport')} size='lg' />
+          <Button
+            href={localizePath(locale, '/como-ajudar/voluntario')}
+            size='lg'
+            variant='outline'
+            class='bg-white'
+          >
+            {t('ctaVolunteer')}
+          </Button>
+        </div>
+      </div>
+
+      <HeroCardSection>
+        <HeroCard variant='projetos' title={t('cardTitle')} image={projReab}>
+          {t('cardBody')}
+        </HeroCard>
+      </HeroCardSection>
+    </HeroWrapper>
+
+    <section class='py-16'>
+      <div class='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+        <div class='text-center'>
+          <SectionTitle>{t('featuredTitle')}</SectionTitle>
+          <SectionDescription>{t('featuredDescription')}</SectionDescription>
+        </div>
+
+        <div class='mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3'>
+          {projects.map((project) => (
+            <ProjectCard locale={locale} project={project} />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <CTASection locale={locale} class='border-b' />
+  </div>
+</BaseLayout>

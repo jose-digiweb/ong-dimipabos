@@ -1,0 +1,308 @@
+---
+import SectionDescription from '@/components/section/SectionDescription.astro'
+import SectionTitle from '@/components/section/SectionTitle.astro'
+import Button from '@/components/ui/Button.astro'
+import type { Locale } from '@/i18n/config'
+import { createTranslator } from '@/i18n/utils'
+import {
+  VOLUNTEER_LIMITS,
+  volunteerAreaKeys,
+  volunteerErrorCode,
+  type VolunteerArea,
+} from '@/lib/forms/volunteer-schema'
+import TurnstileWidget from './TurnstileWidget.astro'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = createTranslator(locale, 'volunteerForm')
+const tCommon = createTranslator(locale, 'common')
+
+const areaLabelKey: Record<VolunteerArea, string> = {
+  construction: 'areaConstruction',
+  education: 'areaEducation',
+  health: 'areaHealth',
+  social: 'areaSocial',
+  admin: 'areaAdmin',
+}
+
+const areaOptions = volunteerAreaKeys.map((value) => ({
+  value,
+  label: t(areaLabelKey[value]),
+}))
+
+const formConfig = {
+  locale,
+  submitLabel: t('submitLabel'),
+  submittingLabel: tCommon('formSubmitting'),
+  errorNetwork: t('errorNetwork'),
+  errors: {
+    name: t('nameError'),
+    email: t('emailError'),
+    phone: t('phoneError'),
+    area: t('areaError'),
+    availability: t('availabilityError'),
+    terms: t('termsError'),
+    [volunteerErrorCode.VALIDATION]: t('errorValidation'),
+    [volunteerErrorCode.TURNSTILE]: t('errorTurnstile'),
+    [volunteerErrorCode.RATE_LIMIT]: t('errorRateLimit'),
+    [volunteerErrorCode.EMAIL_FAILED]: t('errorEmailFailed'),
+    [volunteerErrorCode.STORAGE_FAILED]: t('errorStorageFailed'),
+    [volunteerErrorCode.UNKNOWN]: t('errorUnknown'),
+  },
+}
+---
+
+<div class='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+  <div class='text-center'>
+    <SectionTitle>{t('sectionTitle')}</SectionTitle>
+    <SectionDescription>{t('sectionDescription')}</SectionDescription>
+  </div>
+
+  <div class='mx-auto mt-12 max-w-2xl rounded-2xl border bg-background p-6 shadow-sm sm:p-10'>
+    <form class='space-y-6' novalidate data-volunteer-form>
+      <script is:inline type='application/json' data-form-config set:html={JSON.stringify(formConfig)} />
+
+      <div
+        hidden
+        role='status'
+        data-form-success
+        class='rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-emerald-900 text-sm'
+      >
+        <p class='font-semibold'>{t('successTitle')}</p>
+        <p class='mt-1'>{t('successBody')}</p>
+      </div>
+
+      <div
+        hidden
+        role='alert'
+        data-form-error
+        class='rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-amber-900 text-sm'
+      ></div>
+
+      <div class='grid gap-6 sm:grid-cols-2'>
+        <div class='grid gap-2'>
+          <label for='volunteer-name' class='font-medium text-sm leading-none'>
+            {t('nameLabel')}
+          </label>
+          <input
+            id='volunteer-name'
+            name='name'
+            type='text'
+            placeholder={t('namePlaceholder')}
+            autocomplete='name'
+            maxlength={VOLUNTEER_LIMITS.NAME_MAX}
+            aria-describedby='volunteer-name-error'
+            class='flex h-9 w-full rounded-lg border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm'
+          />
+          <p id='volunteer-name-error' data-error-for='name' hidden class='font-medium text-destructive text-sm'></p>
+        </div>
+
+        <div class='grid gap-2'>
+          <label for='volunteer-email' class='font-medium text-sm leading-none'>
+            {t('emailLabel')}
+          </label>
+          <input
+            id='volunteer-email'
+            name='email'
+            type='email'
+            inputmode='email'
+            placeholder={t('emailPlaceholder')}
+            autocomplete='email'
+            maxlength={VOLUNTEER_LIMITS.EMAIL_MAX}
+            aria-describedby='volunteer-email-error'
+            class='flex h-9 w-full rounded-lg border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm'
+          />
+          <p id='volunteer-email-error' data-error-for='email' hidden class='font-medium text-destructive text-sm'></p>
+        </div>
+      </div>
+
+      <div class='grid gap-6 sm:grid-cols-2'>
+        <div class='grid gap-2'>
+          <label for='volunteer-phone' class='font-medium text-sm leading-none'>
+            {t('phoneLabel')}
+          </label>
+          <input
+            id='volunteer-phone'
+            name='phone'
+            type='tel'
+            inputmode='tel'
+            placeholder={t('phonePlaceholder')}
+            autocomplete='tel'
+            maxlength={VOLUNTEER_LIMITS.PHONE_MAX}
+            aria-describedby='volunteer-phone-error'
+            class='flex h-9 w-full rounded-lg border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm'
+          />
+          <p id='volunteer-phone-error' data-error-for='phone' hidden class='font-medium text-destructive text-sm'></p>
+        </div>
+
+        <div class='grid gap-2'>
+          <label for='volunteer-area' class='font-medium text-sm leading-none'>
+            {t('areaLabel')}
+          </label>
+          <select
+            id='volunteer-area'
+            name='area'
+            aria-describedby='volunteer-area-error'
+            class='flex h-9 w-full rounded-lg border border-input bg-background px-3 py-1 text-base shadow-xs transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm'
+          >
+            <option value='' disabled selected>{t('areaPlaceholder')}</option>
+            {areaOptions.map((option) => (
+              <option value={option.value}>{option.label}</option>
+            ))}
+          </select>
+          <p id='volunteer-area-error' data-error-for='area' hidden class='font-medium text-destructive text-sm'></p>
+        </div>
+      </div>
+
+      <div class='grid gap-2'>
+        <label for='volunteer-availability' class='font-medium text-sm leading-none'>
+          {t('availabilityLabel')}
+        </label>
+        <textarea
+          id='volunteer-availability'
+          name='availability'
+          placeholder={t('availabilityPlaceholder')}
+          maxlength={VOLUNTEER_LIMITS.AVAILABILITY_MAX}
+          aria-describedby='volunteer-availability-error'
+          class='flex min-h-24 w-full resize-none rounded-lg border border-input bg-transparent px-3 py-2 text-base shadow-xs transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm'
+        ></textarea>
+        <p id='volunteer-availability-error' data-error-for='availability' hidden class='font-medium text-destructive text-sm'></p>
+      </div>
+
+      <div class='grid gap-2'>
+        <label for='volunteer-experience' class='font-medium text-sm leading-none'>
+          {t('experienceLabel')}
+        </label>
+        <textarea
+          id='volunteer-experience'
+          name='experience'
+          placeholder={t('experiencePlaceholder')}
+          maxlength={VOLUNTEER_LIMITS.EXPERIENCE_MAX}
+          class='flex min-h-28 w-full resize-none rounded-lg border border-input bg-transparent px-3 py-2 text-base shadow-xs transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm'
+        ></textarea>
+      </div>
+
+      <div class='flex flex-row items-start gap-3 rounded-lg border bg-muted/30 p-4'>
+        <input
+          id='volunteer-terms'
+          name='terms'
+          type='checkbox'
+          aria-describedby='volunteer-terms-error'
+          class='mt-0.5 size-4 shrink-0 rounded border border-input accent-primary focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/50'
+        />
+        <div class='space-y-1 leading-snug'>
+          <label for='volunteer-terms' class='font-normal text-muted-foreground text-sm'>
+            {t('termsLabel')}
+          </label>
+          <p id='volunteer-terms-error' data-error-for='terms' hidden class='font-medium text-destructive text-sm'></p>
+        </div>
+      </div>
+
+      <TurnstileWidget class='flex justify-center' />
+
+      <Button type='submit' variant='CTA' size='lg' class='w-full'>
+        {t('submitLabel')}
+      </Button>
+    </form>
+  </div>
+</div>
+
+<script>
+  import { actions } from 'astro:actions'
+
+  import { captureEvent } from '@/lib/analytics/posthog'
+  import {
+    clearFormFeedback,
+    ensureTurnstileToken,
+    isValidEmail,
+    mapServerErrorMessage,
+    readFormConfig,
+    setSubmittingState,
+    showFieldErrors,
+    showServerError,
+    showSuccessBanner,
+  } from '@/lib/forms/client'
+  import type { VolunteerArea } from '@/lib/forms/volunteer-schema'
+  import { mountTurnstile } from '@/lib/turnstile-client'
+
+  const VOLUNTEER_AREAS = ['construction', 'education', 'health', 'social', 'admin']
+
+  document.querySelectorAll<HTMLFormElement>('[data-volunteer-form]').forEach((form) => {
+    const config = readFormConfig(form)
+    const widgetEl = form.querySelector<HTMLElement>('[data-turnstile-widget]')
+    const turnstile = widgetEl ? mountTurnstile(widgetEl) : null
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault()
+      clearFormFeedback(form)
+
+      const formData = new FormData(form)
+      const name = String(formData.get('name') ?? '').trim()
+      const email = String(formData.get('email') ?? '').trim()
+      const phone = String(formData.get('phone') ?? '').trim()
+      const area = String(formData.get('area') ?? '').trim()
+      const availability = String(formData.get('availability') ?? '').trim()
+      const experience = String(formData.get('experience') ?? '').trim()
+      const terms = formData.get('terms') === 'on'
+
+      const fieldErrors: Record<string, string> = {}
+      if (name.length < 2) fieldErrors.name = config.errors.name
+      if (!isValidEmail(email)) fieldErrors.email = config.errors.email
+      if (phone.length < 8) fieldErrors.phone = config.errors.phone
+      if (!VOLUNTEER_AREAS.includes(area)) fieldErrors.area = config.errors.area
+      if (availability.length < 2) fieldErrors.availability = config.errors.availability
+      if (!terms) fieldErrors.terms = config.errors.terms
+
+      if (Object.keys(fieldErrors).length > 0) {
+        showFieldErrors(form, fieldErrors)
+        return
+      }
+
+      const turnstileToken = ensureTurnstileToken(form, turnstile, config)
+      if (turnstileToken === null) return
+
+      setSubmittingState(form, true, config)
+      try {
+        const { data, error } = await actions.forms.volunteer({
+          name,
+          email,
+          phone,
+          area: area as VolunteerArea,
+          availability,
+          experience,
+          terms,
+          locale: config.locale,
+          turnstileToken,
+        })
+
+        if (error) {
+          showServerError(
+            form,
+            error.code === 'BAD_REQUEST' ? config.errors.validation : config.errorNetwork,
+          )
+          turnstile?.reset()
+          return
+        }
+
+        if (data?.ok) {
+          captureEvent('form_submitted', { form: 'volunteer', locale: config.locale, area })
+          form.reset()
+          showSuccessBanner(form)
+          turnstile?.reset()
+          return
+        }
+
+        showServerError(form, mapServerErrorMessage(data?.code ?? 'unknown', config))
+        turnstile?.reset()
+      } catch {
+        showServerError(form, config.errorNetwork)
+        turnstile?.reset()
+      } finally {
+        setSubmittingState(form, false, config)
+      }
+    })
+  })
+</script>

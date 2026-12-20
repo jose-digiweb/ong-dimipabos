@@ -1,0 +1,185 @@
+---
+import { Image } from 'astro:assets'
+import Eye from '@lucide/astro/icons/eye'
+import Handshake from '@lucide/astro/icons/handshake'
+import Heart from '@lucide/astro/icons/heart'
+
+import logo from '@/assets/dimipabos_logo_2.webp'
+import CTAButton from '@/components/cta/CTAButton.astro'
+import HeroCard from '@/components/hero/HeroCard.astro'
+import HeroCardSection from '@/components/hero/HeroCardSection.astro'
+import HeroDescription from '@/components/hero/HeroDescription.astro'
+import HeroStats from '@/components/hero/HeroStats.astro'
+import HeroSubtitle from '@/components/hero/HeroSubtitle.astro'
+import HeroTitle from '@/components/hero/HeroTitle.astro'
+import HeroTopText from '@/components/hero/HeroTopText.astro'
+import HeroWrapper from '@/components/hero/HeroWrapper.astro'
+import SectionTitle from '@/components/section/SectionTitle.astro'
+import TeamSection from '@/components/TeamSection.astro'
+import Button from '@/components/ui/Button.astro'
+import Card from '@/components/ui/Card.astro'
+import type { Locale } from '@/i18n/config'
+import { createTranslator, getLocaleStaticPaths, localizePath } from '@/i18n/utils'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { buildBreadcrumbSchema } from '@/lib/seo/jsonLd'
+import { buildMetadata } from '@/lib/seo/metadata'
+
+export const getStaticPaths = getLocaleStaticPaths
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = createTranslator(locale, 'about')
+const FOUNDED_YEAR = 2021
+const historyParagraphs = t.raw<readonly string[]>('historyParagraphs')
+const valuesItems = t.raw<readonly string[]>('values.items')
+const commitmentKeys = ['transparency', 'quality', 'impact'] as const
+const missionKeys = ['mission', 'vision', 'values'] as const
+
+const metadata = buildMetadata({
+  title: t('metaTitle'),
+  description: t('metaDescription'),
+  path: '/sobre',
+  locale,
+})
+
+const breadcrumbSchema = buildBreadcrumbSchema(
+  [
+    { name: t('breadcrumbHome'), path: '/' },
+    { name: t('breadcrumbAbout'), path: '/sobre' },
+  ],
+  locale,
+)
+---
+
+<BaseLayout locale={locale} currentPath='/sobre' metadata={metadata} jsonLd={[breadcrumbSchema]}>
+  <div class='flex min-h-screen flex-col'>
+    <HeroWrapper>
+      <div class='flex flex-col justify-center'>
+        <HeroTopText>{t('heroTop')}</HeroTopText>
+        <HeroTitle>{t('heroTitle')}</HeroTitle>
+        <HeroSubtitle>{t('heroSubtitle')}</HeroSubtitle>
+        <HeroDescription>{t('heroDescription')}</HeroDescription>
+
+        <div class='mt-8 flex flex-col gap-4 sm:flex-row'>
+          <CTAButton locale={locale} text={t('ctaSupport')} size='lg' />
+          <Button
+            href={localizePath(locale, '/projetos')}
+            size='lg'
+            variant='outline'
+            class='bg-white'
+          >
+            {t('ctaProjects')}
+          </Button>
+        </div>
+
+        <div class='mt-10 flex items-center gap-4'>
+          <HeroStats value={FOUNDED_YEAR} label={t('statFoundedLabel')} />
+          <HeroStats value={t('statConstructionValue')} label={t('statConstructionLabel')} />
+          <HeroStats value={t('statVolunteersValue')} label={t('statVolunteersLabel')} />
+        </div>
+      </div>
+
+      <HeroCardSection>
+        <HeroCard
+          variant='sobre'
+          title={t('cardTitle')}
+          image={logo}
+          imageClass='object-contain'
+        >
+          {t('cardBody')}
+        </HeroCard>
+      </HeroCardSection>
+    </HeroWrapper>
+
+    <section id='historia' class='bg-slate-50 py-16'>
+      <div class='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+        <div class='grid gap-12 md:grid-cols-[1fr_35%] lg:gap-8'>
+          <div class='flex flex-col justify-center'>
+            <SectionTitle>{t('historyTitle')}</SectionTitle>
+            <div class='mt-6 space-y-6 text-lg text-muted-foreground'>
+              {historyParagraphs.map((paragraph) => (
+                <p class='text-pretty'>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+          <div class='relative mx-auto w-96 md:mx-0 md:my-auto md:w-auto'>
+            <div class='aspect-square overflow-hidden rounded-full drop-shadow-md'>
+              <Image
+                src={logo}
+                alt={t('historyImageAlt')}
+                width={480}
+                height={480}
+                class='h-full w-full rounded-full object-contain drop-shadow-xs'
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class='py-16'>
+      <div class='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+        <div class='text-center'>
+          <SectionTitle>{t('mvvTitle')}</SectionTitle>
+        </div>
+
+        <div class='mt-16 grid gap-8 md:grid-cols-3'>
+          {missionKeys.map((key) => (
+            <Card class='p-6'>
+              <h3 class='mb-4 flex items-center gap-2 font-semibold text-foreground text-lg leading-none'>
+                {key === 'mission' && <Heart class='size-6 text-secondary' aria-hidden='true' />}
+                {key === 'vision' && <Eye class='size-6 text-secondary' aria-hidden='true' />}
+                {key === 'values' && <Handshake class='size-6 text-secondary' aria-hidden='true' />}
+                {t(`${key}.title`)}
+              </h3>
+              {key === 'values' ? (
+                <ul class='space-y-2 text-muted-foreground'>
+                  {valuesItems.map((line) => (
+                    <li>{line}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p class='text-pretty text-muted-foreground'>{t(`${key}.body`)}</p>
+              )}
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <TeamSection locale={locale} />
+
+    <section class='py-16'>
+      <div class='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+        <div class='text-center'>
+          <SectionTitle>{t('commitmentsTitle')}</SectionTitle>
+        </div>
+
+        <div class='mt-16 grid gap-8 md:grid-cols-3'>
+          {commitmentKeys.map((key) => (
+            <Card class='p-6'>
+              <h3 class='mb-4 font-semibold text-foreground text-lg leading-none'>
+                {t(`commitments.${key}.title`)}
+              </h3>
+              <p class='text-pretty text-muted-foreground'>
+                {t(`commitments.${key}.description`)}
+              </p>
+            </Card>
+          ))}
+        </div>
+
+        <div class='mt-16 text-center'>
+          <p class='mx-auto max-w-2xl text-pretty text-lg text-muted-foreground'>
+            {t('commitmentsFooter')}
+          </p>
+          <div class='mt-8 flex justify-center'>
+            <CTAButton locale={locale} text={t('ctaCommitments')} />
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

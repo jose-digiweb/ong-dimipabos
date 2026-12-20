@@ -1,0 +1,136 @@
+---
+import { Image } from 'astro:assets'
+
+import cardImage from '@/assets/dimipabos_logo_2.webp'
+import heroImage from '@/assets/heroSection/hero_image.webp'
+import CTAButton from '@/components/cta/CTAButton.astro'
+import CTASection from '@/components/cta/CTASection.astro'
+import HeroCard from '@/components/hero/HeroCard.astro'
+import HeroCardSection from '@/components/hero/HeroCardSection.astro'
+import HeroDescription from '@/components/hero/HeroDescription.astro'
+import HeroStats from '@/components/hero/HeroStats.astro'
+import HeroSubtitle from '@/components/hero/HeroSubtitle.astro'
+import HeroTitle from '@/components/hero/HeroTitle.astro'
+import HeroTopText from '@/components/hero/HeroTopText.astro'
+import HeroWrapper from '@/components/hero/HeroWrapper.astro'
+import HomeProjectCard from '@/components/home/HomeProjectCard.astro'
+import ImageCarousel from '@/components/home/ImageCarousel.astro'
+import SectionDescription from '@/components/section/SectionDescription.astro'
+import SectionTitle from '@/components/section/SectionTitle.astro'
+import Button from '@/components/ui/Button.astro'
+import type { Locale } from '@/i18n/config'
+import { createTranslator, getLocaleStaticPaths, localizePath } from '@/i18n/utils'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { buildMetadata } from '@/lib/seo/metadata'
+
+export const getStaticPaths = getLocaleStaticPaths
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = createTranslator(locale, 'home')
+
+const VOLUNTEERS_COUNT = 5
+const homeProjectIcons = [
+  { key: 'shelter', icon: 'home' },
+  { key: 'rehab', icon: 'reab' },
+  { key: 'reintegration', icon: 'edu' },
+] as const
+
+const metadata = buildMetadata({
+  title: t('metaTitle'),
+  description: t('metaDescription'),
+  path: '/',
+  locale,
+})
+---
+
+<BaseLayout locale={locale} currentPath='/' metadata={metadata} isHome>
+  <div class='flex min-h-screen flex-col'>
+    <HeroWrapper>
+      <div class='relative aspect-4/3 w-full overflow-hidden rounded-3xl shadow-xl md:hidden'>
+        <Image
+          src={heroImage}
+          alt={t('heroImageAlt')}
+          width={800}
+          height={600}
+          loading='eager'
+          class='h-full w-full object-cover'
+        />
+        <div class='absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-primary/60 to-transparent'></div>
+      </div>
+
+      <div class='flex flex-col justify-center'>
+        <HeroTopText>{t('heroTop')}</HeroTopText>
+        <HeroTitle>{t('heroTitle')}</HeroTitle>
+        <HeroSubtitle>{t('heroSubtitle')}</HeroSubtitle>
+        <HeroDescription>{t('heroDescription')}</HeroDescription>
+
+        <div class='mt-8 flex flex-col gap-4 sm:flex-row'>
+          <CTAButton locale={locale} text={t('ctaSupport')} />
+          <Button
+            href={localizePath(locale, '/projetos')}
+            size='lg'
+            variant='outline'
+            class='bg-white'
+          >
+            {t('ctaLearn')}
+          </Button>
+        </div>
+
+        <div class='mt-10 flex items-center gap-4'>
+          <HeroStats value={t('statConstructionValue')} label={t('statConstructionLabel')} />
+          <HeroStats value={VOLUNTEERS_COUNT} label={t('statVolunteersLabel')} />
+        </div>
+      </div>
+
+      <HeroCardSection class='hidden md:flex'>
+        <HeroCard
+          variant='home'
+          title={t('cardTitle')}
+          image={cardImage}
+          imageClass='object-contain'
+        >
+          {t('cardBody')}
+        </HeroCard>
+      </HeroCardSection>
+    </HeroWrapper>
+
+    <section class='py-16'>
+      <div class='mb-12 text-center'>
+        <SectionTitle>{t('carouselTitle')}</SectionTitle>
+        <SectionDescription>{t('carouselDescription')}</SectionDescription>
+      </div>
+
+      <div class='mx-auto w-full max-w-350'>
+        <ImageCarousel locale={locale} />
+      </div>
+    </section>
+
+    <section class='bg-slate-50 py-16'>
+      <div class='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+        <div class='text-center'>
+          <SectionTitle>{t('centreTitle')}</SectionTitle>
+          <SectionDescription>{t('centreDescription')}</SectionDescription>
+        </div>
+
+        <div class='mt-16 grid gap-8 md:grid-cols-3'>
+          {homeProjectIcons.map(({ key, icon }) => (
+            <HomeProjectCard
+              locale={locale}
+              icon={icon}
+              title={t(`projects.${key}.title`)}
+              href='/projetos'
+            >
+              {t(`projects.${key}.description`)}
+            </HomeProjectCard>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <CTASection locale={locale} class='border-b' />
+  </div>
+</BaseLayout>

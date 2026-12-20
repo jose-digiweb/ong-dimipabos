@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets'
+import Quote from '@lucide/astro/icons/quote'
+
+import testimonialImage from '@/assets/testimonial/testimonial.webp'
+import SectionDescription from '@/components/section/SectionDescription.astro'
+import SectionTitle from '@/components/section/SectionTitle.astro'
+import Card from '@/components/ui/Card.astro'
+import type { Locale } from '@/i18n/config'
+import { createTranslator } from '@/i18n/utils'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = createTranslator(locale, 'testimonial')
+---
+
+<section class='py-16'>
+  <div class='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+    <div class='text-center'>
+      <SectionTitle>{t('sectionTitle')}</SectionTitle>
+      <SectionDescription>{t('sectionDescription')}</SectionDescription>
+    </div>
+
+    <div class='mt-16'>
+      <Card class='overflow-hidden'>
+        <div class='grid md:grid-cols-2'>
+          <div class='relative aspect-square md:aspect-auto'>
+            <Image
+              src={testimonialImage}
+              alt={t('imageAlt')}
+              width={640}
+              height={640}
+              class='h-full w-full object-cover'
+            />
+          </div>
+
+          <div class='flex flex-col justify-center p-8'>
+            <Quote class='size-8 text-secondary' aria-hidden='true' />
+            <blockquote class='mt-4 text-lg text-muted-foreground'>
+              {t('quote')}
+            </blockquote>
+
+            <footer class='mt-4'>
+              <p class='font-semibold text-foreground'>{t('authorName')}</p>
+              <p class='text-muted-foreground text-sm'>{t('authorRole')}</p>
+            </footer>
+          </div>
+        </div>
+      </Card>
+    </div>
+  </div>
+</section>

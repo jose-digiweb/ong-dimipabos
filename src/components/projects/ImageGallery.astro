@@ -1,0 +1,118 @@
+---
+import ChevronLeft from '@lucide/astro/icons/chevron-left'
+import ChevronRight from '@lucide/astro/icons/chevron-right'
+import X from '@lucide/astro/icons/x'
+
+import type { Locale } from '@/i18n/config'
+import { createTranslator } from '@/i18n/utils'
+
+interface Props {
+  locale: Locale
+  images: readonly string[]
+  alt?: string
+}
+
+const { locale, images, alt } = Astro.props
+const t = createTranslator(locale, 'imageGallery')
+const imageAlt = alt ?? t('imageAlt')
+---
+
+<div data-lightbox-gallery data-images={JSON.stringify(images)} data-alt={imageAlt}>
+  <div class='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+    {images.map((image, index) => (
+      <button
+        type='button'
+        data-gallery-index={index}
+        class='group relative aspect-4/3 w-full cursor-pointer overflow-hidden rounded-xl border border-border bg-card shadow-xs'
+      >
+        <img
+          src={image}
+          alt={imageAlt}
+          loading='lazy'
+          class='h-full w-full object-cover transition-transform duration-300 group-hover:scale-105'
+        />
+      </button>
+    ))}
+  </div>
+
+  <dialog
+    data-lightbox-dialog
+    class='m-auto max-h-[92vh] max-w-[92vw] overflow-visible bg-transparent p-0 backdrop:bg-black/80'
+  >
+    <div class='relative flex items-center justify-center'>
+      <button
+        type='button'
+        data-lightbox-close
+        aria-label={t('closeLabel')}
+        class='absolute top-2 right-2 z-10 inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70'
+      >
+        <X class='size-6' aria-hidden='true' />
+      </button>
+
+      <button
+        type='button'
+        data-lightbox-prev
+        aria-label={t('previousLabel')}
+        class='absolute left-2 z-10 inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70'
+      >
+        <ChevronLeft class='size-7' aria-hidden='true' />
+      </button>
+
+      <img
+        data-lightbox-img
+        src=''
+        alt={imageAlt}
+        class='max-h-[85vh] max-w-[85vw] rounded-lg object-contain'
+      />
+
+      <button
+        type='button'
+        data-lightbox-next
+        aria-label={t('nextLabel')}
+        class='absolute right-2 z-10 inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70'
+      >
+        <ChevronRight class='size-7' aria-hidden='true' />
+      </button>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-lightbox-gallery]').forEach((root) => {
+    const images: string[] = JSON.parse(root.dataset.images ?? '[]')
+    if (images.length === 0) return
+
+    const dialog = root.querySelector<HTMLDialogElement>('[data-lightbox-dialog]')
+    const imgEl = root.querySelector<HTMLImageElement>('[data-lightbox-img]')
+    const closeBtn = root.querySelector<HTMLButtonElement>('[data-lightbox-close]')
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-lightbox-prev]')
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-lightbox-next]')
+    if (!dialog || !imgEl) return
+
+    let currentIndex = 0
+    const show = (index: number) => {
+      currentIndex = (index + images.length) % images.length
+      imgEl.src = images[currentIndex]
+    }
+
+    root.querySelectorAll<HTMLButtonElement>('[data-gallery-index]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        show(Number(btn.dataset.galleryIndex ?? 0))
+        dialog.showModal()
+      })
+    })
+
+    prevBtn?.addEventListener('click', () => show(currentIndex - 1))
+    nextBtn?.addEventListener('click', () => show(currentIndex + 1))
+    closeBtn?.addEventListener('click', () => dialog.close())
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close()
+    })
+
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(currentIndex - 1)
+      if (event.key === 'ArrowRight') show(currentIndex + 1)
+    })
+  })
+</script>

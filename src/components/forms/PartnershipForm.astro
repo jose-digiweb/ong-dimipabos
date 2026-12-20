@@ -1,0 +1,278 @@
+---
+import SectionDescription from '@/components/section/SectionDescription.astro'
+import SectionTitle from '@/components/section/SectionTitle.astro'
+import Button from '@/components/ui/Button.astro'
+import type { Locale } from '@/i18n/config'
+import { createTranslator } from '@/i18n/utils'
+import { PARTNERSHIP_LIMITS, partnershipErrorCode } from '@/lib/forms/partnership-schema'
+import TurnstileWidget from './TurnstileWidget.astro'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = createTranslator(locale, 'partnershipForm')
+const tCommon = createTranslator(locale, 'common')
+
+const benefits = t.raw<readonly string[]>('benefits')
+const types = t.raw<readonly string[]>('types')
+
+const formConfig = {
+  locale,
+  submitLabel: t('submitLabel'),
+  submittingLabel: tCommon('formSubmitting'),
+  errorNetwork: t('errorNetwork'),
+  errors: {
+    companyName: t('companyError'),
+    contactName: t('contactError'),
+    email: t('emailError'),
+    phone: t('phoneError'),
+    message: t('messageError'),
+    [partnershipErrorCode.VALIDATION]: t('errorValidation'),
+    [partnershipErrorCode.TURNSTILE]: t('errorTurnstile'),
+    [partnershipErrorCode.RATE_LIMIT]: t('errorRateLimit'),
+    [partnershipErrorCode.EMAIL_FAILED]: t('errorEmailFailed'),
+    [partnershipErrorCode.STORAGE_FAILED]: t('errorStorageFailed'),
+    [partnershipErrorCode.UNKNOWN]: t('errorUnknown'),
+  },
+}
+---
+
+<div class='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+  <div class='text-center'>
+    <SectionTitle>{t('sectionTitle')}</SectionTitle>
+    <SectionDescription>{t('sectionDescription')}</SectionDescription>
+  </div>
+
+  <div class='mt-16 grid gap-12 lg:grid-cols-2'>
+    <div>
+      <h3 class='font-bold text-xl'>{t('whyTitle')}</h3>
+
+      <ul class='mt-6 space-y-4'>
+        {benefits.map((benefit) => (
+          <li class='flex items-start'>
+            <span class='mr-2 text-primary'>•</span>
+            <span>{benefit}</span>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class='mt-12 font-bold text-xl'>{t('typesTitle')}</h3>
+
+      <ul class='mt-6 space-y-4'>
+        {types.map((type) => (
+          <li class='flex items-start'>
+            <span class='mr-2 text-primary'>•</span>
+            <span>{type}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <form class='space-y-8' novalidate data-partnership-form>
+        <script is:inline type='application/json' data-form-config set:html={JSON.stringify(formConfig)} />
+
+        <div
+          hidden
+          role='status'
+          data-form-success
+          class='rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-emerald-900 text-sm'
+        >
+          <p class='font-semibold'>{t('successTitle')}</p>
+          <p class='mt-1'>{t('successBody')}</p>
+        </div>
+
+        <div
+          hidden
+          role='alert'
+          data-form-error
+          class='rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-amber-900 text-sm'
+        ></div>
+
+        <div class='grid gap-2'>
+          <label for='partnership-company' class='font-medium text-sm leading-none'>
+            {t('companyLabel')}
+          </label>
+          <input
+            id='partnership-company'
+            name='companyName'
+            type='text'
+            placeholder={t('companyPlaceholder')}
+            autocomplete='organization'
+            maxlength={PARTNERSHIP_LIMITS.COMPANY_MAX}
+            aria-describedby='partnership-company-error'
+            class='flex h-9 w-full rounded-lg border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm'
+          />
+          <p id='partnership-company-error' data-error-for='companyName' hidden class='font-medium text-destructive text-sm'></p>
+        </div>
+
+        <div class='grid gap-2'>
+          <label for='partnership-contact' class='font-medium text-sm leading-none'>
+            {t('contactLabel')}
+          </label>
+          <input
+            id='partnership-contact'
+            name='contactName'
+            type='text'
+            placeholder={t('contactPlaceholder')}
+            autocomplete='name'
+            maxlength={PARTNERSHIP_LIMITS.CONTACT_MAX}
+            aria-describedby='partnership-contact-error'
+            class='flex h-9 w-full rounded-lg border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm'
+          />
+          <p id='partnership-contact-error' data-error-for='contactName' hidden class='font-medium text-destructive text-sm'></p>
+        </div>
+
+        <div class='grid gap-8 md:grid-cols-2'>
+          <div class='grid gap-2'>
+            <label for='partnership-email' class='font-medium text-sm leading-none'>
+              {t('emailLabel')}
+            </label>
+            <input
+              id='partnership-email'
+              name='email'
+              type='email'
+              inputmode='email'
+              placeholder={t('emailPlaceholder')}
+              autocomplete='email'
+              maxlength={PARTNERSHIP_LIMITS.EMAIL_MAX}
+              aria-describedby='partnership-email-error'
+              class='flex h-9 w-full rounded-lg border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm'
+            />
+            <p id='partnership-email-error' data-error-for='email' hidden class='font-medium text-destructive text-sm'></p>
+          </div>
+
+          <div class='grid gap-2'>
+            <label for='partnership-phone' class='font-medium text-sm leading-none'>
+              {t('phoneLabel')}
+            </label>
+            <input
+              id='partnership-phone'
+              name='phone'
+              type='tel'
+              inputmode='tel'
+              placeholder={t('phonePlaceholder')}
+              autocomplete='tel'
+              maxlength={PARTNERSHIP_LIMITS.PHONE_MAX}
+              aria-describedby='partnership-phone-error'
+              class='flex h-9 w-full rounded-lg border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm'
+            />
+            <p id='partnership-phone-error' data-error-for='phone' hidden class='font-medium text-destructive text-sm'></p>
+          </div>
+        </div>
+
+        <div class='grid gap-2'>
+          <label for='partnership-message' class='font-medium text-sm leading-none'>
+            {t('messageLabel')}
+          </label>
+          <textarea
+            id='partnership-message'
+            name='message'
+            placeholder={t('messagePlaceholder')}
+            maxlength={PARTNERSHIP_LIMITS.MESSAGE_MAX}
+            aria-describedby='partnership-message-error'
+            class='flex min-h-24 w-full resize-none rounded-lg border border-input bg-transparent px-3 py-2 text-base shadow-xs transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm'
+          ></textarea>
+          <p id='partnership-message-error' data-error-for='message' hidden class='font-medium text-destructive text-sm'></p>
+        </div>
+
+        <TurnstileWidget />
+
+        <Button type='submit' variant='secondary'>
+          {t('submitLabel')}
+        </Button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { actions } from 'astro:actions'
+
+  import { captureEvent } from '@/lib/analytics/posthog'
+  import {
+    clearFormFeedback,
+    ensureTurnstileToken,
+    isValidEmail,
+    mapServerErrorMessage,
+    readFormConfig,
+    setSubmittingState,
+    showFieldErrors,
+    showServerError,
+    showSuccessBanner,
+  } from '@/lib/forms/client'
+  import { mountTurnstile } from '@/lib/turnstile-client'
+
+  document.querySelectorAll<HTMLFormElement>('[data-partnership-form]').forEach((form) => {
+    const config = readFormConfig(form)
+    const widgetEl = form.querySelector<HTMLElement>('[data-turnstile-widget]')
+    const turnstile = widgetEl ? mountTurnstile(widgetEl) : null
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault()
+      clearFormFeedback(form)
+
+      const formData = new FormData(form)
+      const companyName = String(formData.get('companyName') ?? '').trim()
+      const contactName = String(formData.get('contactName') ?? '').trim()
+      const email = String(formData.get('email') ?? '').trim()
+      const phone = String(formData.get('phone') ?? '').trim()
+      const message = String(formData.get('message') ?? '').trim()
+
+      const fieldErrors: Record<string, string> = {}
+      if (companyName.length < 2) fieldErrors.companyName = config.errors.companyName
+      if (contactName.length < 2) fieldErrors.contactName = config.errors.contactName
+      if (!isValidEmail(email)) fieldErrors.email = config.errors.email
+      if (phone.length < 8) fieldErrors.phone = config.errors.phone
+      if (message.length < 10) fieldErrors.message = config.errors.message
+
+      if (Object.keys(fieldErrors).length > 0) {
+        showFieldErrors(form, fieldErrors)
+        return
+      }
+
+      const turnstileToken = ensureTurnstileToken(form, turnstile, config)
+      if (turnstileToken === null) return
+
+      setSubmittingState(form, true, config)
+      try {
+        const { data, error } = await actions.forms.partnership({
+          companyName,
+          contactName,
+          email,
+          phone,
+          message,
+          locale: config.locale,
+          turnstileToken,
+        })
+
+        if (error) {
+          showServerError(
+            form,
+            error.code === 'BAD_REQUEST' ? config.errors.validation : config.errorNetwork,
+          )
+          turnstile?.reset()
+          return
+        }
+
+        if (data?.ok) {
+          captureEvent('form_submitted', { form: 'partnership', locale: config.locale })
+          form.reset()
+          showSuccessBanner(form)
+          turnstile?.reset()
+          return
+        }
+
+        showServerError(form, mapServerErrorMessage(data?.code ?? 'unknown', config))
+        turnstile?.reset()
+      } catch {
+        showServerError(form, config.errorNetwork)
+        turnstile?.reset()
+      } finally {
+        setSubmittingState(form, false, config)
+      }
+    })
+  })
+</script>

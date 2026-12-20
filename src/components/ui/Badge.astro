@@ -1,0 +1,19 @@
+---
+import { cn } from '@/lib/utils'
+
+interface Props {
+  class?: string
+}
+
+const { class: className, ...rest } = Astro.props
+---
+
+<span
+  class={cn(
+    'inline-flex w-fit shrink-0 items-center justify-center rounded-full border border-transparent px-2.5 py-0.5 font-medium text-xs whitespace-nowrap transition-colors',
+    className,
+  )}
+  {...rest}
+>
+  <slot />
+</span>
