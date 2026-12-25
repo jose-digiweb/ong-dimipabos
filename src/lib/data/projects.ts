@@ -18,7 +18,7 @@ export const projects: ProjectType[] = [
     images: [],
     contact: {
       name: 'Cesaltina Pereira',
-      email: 'projeto@dimipabos.org',
+      email: 'contact@ongdimipabos.org',
       phone: '+31 631 791 165',
     },
   },
