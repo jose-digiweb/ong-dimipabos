@@ -1,0 +1,5 @@
+<!doctype html><body><pre id=o></pre><script>
+const P=['index','sobre','centro','ajudar','dar','parceiros','contacto','404','privacidade','termos','cookies'],B='file:///Users/josefurtado/Projects/client/ong-dimipabos/.impeccable/mocks/site/';
+(async()=>{const jobs=[];for(const l of ['','en/'])for(const p of P)for(const w of [1440,834,390])jobs.push([l,p,w]);
+await Promise.all(jobs.map(([l,p,w])=>new Promise(r=>{const f=document.createElement('iframe');f.style.cssText=`width:${w}px;height:800px;border:0`;f.onload=async()=>{const D=f.contentDocument;for(let i=0;i<150&&![...D.fonts].some(x=>x.status=='loaded');i++)await new Promise(z=>setTimeout(z,100));if(![...D.fonts].some(x=>x.status=='loaded'))return r();await D.fonts.ready;setTimeout(()=>{const d=f.contentDocument;o.textContent+=`H ${l}${p} ${w} ${Math.ceil(Math.max(d.body.getBoundingClientRect().height,d.documentElement.getBoundingClientRect().height))} ${d.documentElement.scrollHeight}\n`;r()},300)};f.src=B+l+p+'.html';document.body.append(f)})));o.textContent+='DONE'})()
+</script></body>

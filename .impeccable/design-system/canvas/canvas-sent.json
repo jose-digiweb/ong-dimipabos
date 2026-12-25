@@ -1,0 +1,2133 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 6830,
+      "page": "pt",
+      "title": "Home · desktop",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "colours-1.dc.html": {
+      "h": 1080,
+      "page": "colours",
+      "title": "1 · The palette: five from the logo, three helpers",
+      "w": 2280,
+      "x": 0,
+      "y": 0
+    },
+    "colours-2.dc.html": {
+      "h": 1080,
+      "page": "colours",
+      "title": "2 · Pale and deep shades, for messages and small text",
+      "w": 1080,
+      "x": 2400,
+      "y": 0
+    },
+    "colours-3.dc.html": {
+      "h": 1080,
+      "page": "colours",
+      "title": "3 · Which text on which colour, last row never",
+      "w": 1080,
+      "x": 3600,
+      "y": 0
+    },
+    "colours-4.dc.html": {
+      "h": 1080,
+      "page": "colours",
+      "title": "4 · How much of each",
+      "w": 1080,
+      "x": 0,
+      "y": 1400
+    },
+    "colours-5.dc.html": {
+      "h": 1080,
+      "page": "colours",
+      "title": "5 · Why the button is yellow",
+      "w": 1080,
+      "x": 1200,
+      "y": 1400
+    },
+    "colours-6.dc.html": {
+      "h": 1080,
+      "page": "colours",
+      "title": "6 · On the website: text in the logo’s brown",
+      "w": 2280,
+      "x": 2400,
+      "y": 1400
+    },
+    "en-404-desktop.dc.html": {
+      "expand": "fill",
+      "h": 1268,
+      "page": "en",
+      "title": "404 · desktop",
+      "w": 1440,
+      "x": 11480,
+      "y": 0
+    },
+    "en-404-phone.dc.html": {
+      "expand": "fill",
+      "h": 1224,
+      "page": "en",
+      "title": "404 · phone",
+      "w": 390,
+      "x": 12414,
+      "y": 6938
+    },
+    "en-404-tablet.dc.html": {
+      "expand": "fill",
+      "h": 1060,
+      "page": "en",
+      "title": "404 · tablet",
+      "w": 834,
+      "x": 11480,
+      "y": 6938
+    },
+    "en-ajudar-desktop.dc.html": {
+      "expand": "fill",
+      "h": 2670,
+      "page": "en",
+      "title": "Ajudar · desktop",
+      "w": 1440,
+      "x": 4920,
+      "y": 0
+    },
+    "en-ajudar-phone.dc.html": {
+      "expand": "fill",
+      "h": 2496,
+      "page": "en",
+      "title": "Ajudar · phone",
+      "w": 390,
+      "x": 5854,
+      "y": 6938
+    },
+    "en-ajudar-tablet.dc.html": {
+      "expand": "fill",
+      "h": 2274,
+      "page": "en",
+      "title": "Ajudar · tablet",
+      "w": 834,
+      "x": 4920,
+      "y": 6938
+    },
+    "en-centro-desktop.dc.html": {
+      "expand": "fill",
+      "h": 4084,
+      "page": "en",
+      "title": "O centro · desktop",
+      "w": 1440,
+      "x": 3280,
+      "y": 0
+    },
+    "en-centro-phone.dc.html": {
+      "expand": "fill",
+      "h": 5014,
+      "page": "en",
+      "title": "O centro · phone",
+      "w": 390,
+      "x": 4214,
+      "y": 6938
+    },
+    "en-centro-tablet.dc.html": {
+      "expand": "fill",
+      "h": 3452,
+      "page": "en",
+      "title": "O centro · tablet",
+      "w": 834,
+      "x": 3280,
+      "y": 6938
+    },
+    "en-contacto-desktop.dc.html": {
+      "expand": "fill",
+      "h": 3205,
+      "page": "en",
+      "title": "Contacto · desktop",
+      "w": 1440,
+      "x": 9840,
+      "y": 0
+    },
+    "en-contacto-phone.dc.html": {
+      "expand": "fill",
+      "h": 3441,
+      "page": "en",
+      "title": "Contacto · phone",
+      "w": 390,
+      "x": 10774,
+      "y": 6938
+    },
+    "en-contacto-tablet.dc.html": {
+      "expand": "fill",
+      "h": 2738,
+      "page": "en",
+      "title": "Contacto · tablet",
+      "w": 834,
+      "x": 9840,
+      "y": 6938
+    },
+    "en-cookies-desktop.dc.html": {
+      "expand": "fill",
+      "h": 2539,
+      "page": "en",
+      "title": "Cookies · desktop",
+      "w": 1440,
+      "x": 16400,
+      "y": 0
+    },
+    "en-cookies-phone.dc.html": {
+      "expand": "fill",
+      "h": 3064,
+      "page": "en",
+      "title": "Cookies · phone",
+      "w": 390,
+      "x": 17334,
+      "y": 6938
+    },
+    "en-cookies-tablet.dc.html": {
+      "expand": "fill",
+      "h": 2627,
+      "page": "en",
+      "title": "Cookies · tablet",
+      "w": 834,
+      "x": 16400,
+      "y": 6938
+    },
+    "en-dar-desktop.dc.html": {
+      "expand": "fill",
+      "h": 3203,
+      "page": "en",
+      "title": "Dar um dia · desktop",
+      "w": 1440,
+      "x": 6560,
+      "y": 0
+    },
+    "en-dar-phone.dc.html": {
+      "expand": "fill",
+      "h": 3686,
+      "page": "en",
+      "title": "Dar um dia · phone",
+      "w": 390,
+      "x": 7494,
+      "y": 6938
+    },
+    "en-dar-tablet.dc.html": {
+      "expand": "fill",
+      "h": 2922,
+      "page": "en",
+      "title": "Dar um dia · tablet",
+      "w": 834,
+      "x": 6560,
+      "y": 6938
+    },
+    "en-home-desktop.dc.html": {
+      "expand": "fill",
+      "h": 6799,
+      "page": "en",
+      "title": "Home · desktop",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "en-home-phone.dc.html": {
+      "expand": "fill",
+      "h": 6843,
+      "page": "en",
+      "title": "Home · phone",
+      "w": 390,
+      "x": 934,
+      "y": 6938
+    },
+    "en-home-tablet.dc.html": {
+      "expand": "fill",
+      "h": 5457,
+      "page": "en",
+      "title": "Home · tablet",
+      "w": 834,
+      "x": 0,
+      "y": 6938
+    },
+    "en-parceiros-desktop.dc.html": {
+      "expand": "fill",
+      "h": 3554,
+      "page": "en",
+      "title": "Parceiros · desktop",
+      "w": 1440,
+      "x": 8200,
+      "y": 0
+    },
+    "en-parceiros-phone.dc.html": {
+      "expand": "fill",
+      "h": 3708,
+      "page": "en",
+      "title": "Parceiros · phone",
+      "w": 390,
+      "x": 9134,
+      "y": 6938
+    },
+    "en-parceiros-tablet.dc.html": {
+      "expand": "fill",
+      "h": 2970,
+      "page": "en",
+      "title": "Parceiros · tablet",
+      "w": 834,
+      "x": 8200,
+      "y": 6938
+    },
+    "en-privacidade-desktop.dc.html": {
+      "expand": "fill",
+      "h": 4013,
+      "page": "en",
+      "title": "Privacidade · desktop",
+      "w": 1440,
+      "x": 13120,
+      "y": 0
+    },
+    "en-privacidade-phone.dc.html": {
+      "expand": "fill",
+      "h": 5053,
+      "page": "en",
+      "title": "Privacidade · phone",
+      "w": 390,
+      "x": 14054,
+      "y": 6938
+    },
+    "en-privacidade-tablet.dc.html": {
+      "expand": "fill",
+      "h": 4170,
+      "page": "en",
+      "title": "Privacidade · tablet",
+      "w": 834,
+      "x": 13120,
+      "y": 6938
+    },
+    "en-sobre-desktop.dc.html": {
+      "expand": "fill",
+      "h": 5294,
+      "page": "en",
+      "title": "Sobre · desktop",
+      "w": 1440,
+      "x": 1640,
+      "y": 0
+    },
+    "en-sobre-phone.dc.html": {
+      "expand": "fill",
+      "h": 4839,
+      "page": "en",
+      "title": "Sobre · phone",
+      "w": 390,
+      "x": 2574,
+      "y": 6938
+    },
+    "en-sobre-tablet.dc.html": {
+      "expand": "fill",
+      "h": 4198,
+      "page": "en",
+      "title": "Sobre · tablet",
+      "w": 834,
+      "x": 1640,
+      "y": 6938
+    },
+    "en-termos-desktop.dc.html": {
+      "expand": "fill",
+      "h": 3894,
+      "page": "en",
+      "title": "Termos · desktop",
+      "w": 1440,
+      "x": 14760,
+      "y": 0
+    },
+    "en-termos-phone.dc.html": {
+      "expand": "fill",
+      "h": 5055,
+      "page": "en",
+      "title": "Termos · phone",
+      "w": 390,
+      "x": 15694,
+      "y": 6938
+    },
+    "en-termos-tablet.dc.html": {
+      "expand": "fill",
+      "h": 4172,
+      "page": "en",
+      "title": "Termos · tablet",
+      "w": 834,
+      "x": 14760,
+      "y": 6938
+    },
+    "logo-1.dc.html": {
+      "h": 1080,
+      "page": "logo",
+      "title": "1 · Full colour, light background",
+      "w": 1080,
+      "x": 0,
+      "y": 0
+    },
+    "logo-10.dc.html": {
+      "h": 1080,
+      "page": "logo",
+      "title": "6 · One real ink only, and on red",
+      "w": 1080,
+      "x": 6000,
+      "y": 0
+    },
+    "logo-2.dc.html": {
+      "h": 1080,
+      "page": "logo",
+      "title": "2 · Full colour, dark background",
+      "w": 1080,
+      "x": 1200,
+      "y": 0
+    },
+    "logo-3.dc.html": {
+      "h": 1080,
+      "page": "logo",
+      "title": "3 · Black, red heart",
+      "w": 1080,
+      "x": 2400,
+      "y": 0
+    },
+    "logo-4.dc.html": {
+      "h": 1080,
+      "page": "logo",
+      "title": "4 · White, red heart",
+      "w": 1080,
+      "x": 3600,
+      "y": 0
+    },
+    "logo-5.dc.html": {
+      "h": 1080,
+      "page": "logo",
+      "title": "5 · On a disc, for photos",
+      "w": 1080,
+      "x": 4800,
+      "y": 0
+    },
+    "logo-6.dc.html": {
+      "h": 1080,
+      "page": "logo",
+      "title": "Small version, under 120 px or 35 mm",
+      "w": 1080,
+      "x": 0,
+      "y": 1400
+    },
+    "logo-7.dc.html": {
+      "h": 1080,
+      "page": "logo",
+      "title": "Icon, under 56 px and browser tab",
+      "w": 1080,
+      "x": 1200,
+      "y": 1400
+    },
+    "logo-8.dc.html": {
+      "h": 1080,
+      "page": "logo",
+      "title": "Which version on which background",
+      "w": 2280,
+      "x": 3600,
+      "y": 1400
+    },
+    "logo-9.dc.html": {
+      "h": 1080,
+      "page": "logo",
+      "title": "Why the white version is not a plain inversion",
+      "w": 1080,
+      "x": 2400,
+      "y": 1400
+    },
+    "pt-404-desktop.dc.html": {
+      "expand": "fill",
+      "h": 1268,
+      "page": "pt",
+      "title": "404 · desktop",
+      "w": 1440,
+      "x": 11480,
+      "y": 0
+    },
+    "pt-404-phone.dc.html": {
+      "expand": "fill",
+      "h": 1224,
+      "page": "pt",
+      "title": "404 · phone",
+      "w": 390,
+      "x": 12414,
+      "y": 6938
+    },
+    "pt-404-tablet.dc.html": {
+      "expand": "fill",
+      "h": 1060,
+      "page": "pt",
+      "title": "404 · tablet",
+      "w": 834,
+      "x": 11480,
+      "y": 6938
+    },
+    "pt-ajudar-desktop.dc.html": {
+      "expand": "fill",
+      "h": 2670,
+      "page": "pt",
+      "title": "Ajudar · desktop",
+      "w": 1440,
+      "x": 4920,
+      "y": 0
+    },
+    "pt-ajudar-phone.dc.html": {
+      "expand": "fill",
+      "h": 2550,
+      "page": "pt",
+      "title": "Ajudar · phone",
+      "w": 390,
+      "x": 5854,
+      "y": 6938
+    },
+    "pt-ajudar-tablet.dc.html": {
+      "expand": "fill",
+      "h": 2257,
+      "page": "pt",
+      "title": "Ajudar · tablet",
+      "w": 834,
+      "x": 4920,
+      "y": 6938
+    },
+    "pt-centro-desktop.dc.html": {
+      "expand": "fill",
+      "h": 4112,
+      "page": "pt",
+      "title": "O centro · desktop",
+      "w": 1440,
+      "x": 3280,
+      "y": 0
+    },
+    "pt-centro-phone.dc.html": {
+      "expand": "fill",
+      "h": 5078,
+      "page": "pt",
+      "title": "O centro · phone",
+      "w": 390,
+      "x": 4214,
+      "y": 6938
+    },
+    "pt-centro-tablet.dc.html": {
+      "expand": "fill",
+      "h": 3446,
+      "page": "pt",
+      "title": "O centro · tablet",
+      "w": 834,
+      "x": 3280,
+      "y": 6938
+    },
+    "pt-contacto-desktop.dc.html": {
+      "expand": "fill",
+      "h": 3233,
+      "page": "pt",
+      "title": "Contacto · desktop",
+      "w": 1440,
+      "x": 9840,
+      "y": 0
+    },
+    "pt-contacto-phone.dc.html": {
+      "expand": "fill",
+      "h": 3465,
+      "page": "pt",
+      "title": "Contacto · phone",
+      "w": 390,
+      "x": 10774,
+      "y": 6938
+    },
+    "pt-contacto-tablet.dc.html": {
+      "expand": "fill",
+      "h": 2763,
+      "page": "pt",
+      "title": "Contacto · tablet",
+      "w": 834,
+      "x": 9840,
+      "y": 6938
+    },
+    "pt-cookies-desktop.dc.html": {
+      "expand": "fill",
+      "h": 2665,
+      "page": "pt",
+      "title": "Cookies · desktop",
+      "w": 1440,
+      "x": 16400,
+      "y": 0
+    },
+    "pt-cookies-phone.dc.html": {
+      "expand": "fill",
+      "h": 3366,
+      "page": "pt",
+      "title": "Cookies · phone",
+      "w": 390,
+      "x": 17334,
+      "y": 6938
+    },
+    "pt-cookies-tablet.dc.html": {
+      "expand": "fill",
+      "h": 2829,
+      "page": "pt",
+      "title": "Cookies · tablet",
+      "w": 834,
+      "x": 16400,
+      "y": 6938
+    },
+    "pt-dar-desktop.dc.html": {
+      "expand": "fill",
+      "h": 3234,
+      "page": "pt",
+      "title": "Dar um dia · desktop",
+      "w": 1440,
+      "x": 6560,
+      "y": 0
+    },
+    "pt-dar-phone.dc.html": {
+      "expand": "fill",
+      "h": 3740,
+      "page": "pt",
+      "title": "Dar um dia · phone",
+      "w": 390,
+      "x": 7494,
+      "y": 6938
+    },
+    "pt-dar-tablet.dc.html": {
+      "expand": "fill",
+      "h": 2963,
+      "page": "pt",
+      "title": "Dar um dia · tablet",
+      "w": 834,
+      "x": 6560,
+      "y": 6938
+    },
+    "pt-home-phone.dc.html": {
+      "expand": "fill",
+      "h": 6912,
+      "page": "pt",
+      "title": "Home · phone",
+      "w": 390,
+      "x": 934,
+      "y": 6938
+    },
+    "pt-home-tablet.dc.html": {
+      "expand": "fill",
+      "h": 5424,
+      "page": "pt",
+      "title": "Home · tablet",
+      "w": 834,
+      "x": 0,
+      "y": 6938
+    },
+    "pt-parceiros-desktop.dc.html": {
+      "expand": "fill",
+      "h": 3554,
+      "page": "pt",
+      "title": "Parceiros · desktop",
+      "w": 1440,
+      "x": 8200,
+      "y": 0
+    },
+    "pt-parceiros-phone.dc.html": {
+      "expand": "fill",
+      "h": 3674,
+      "page": "pt",
+      "title": "Parceiros · phone",
+      "w": 390,
+      "x": 9134,
+      "y": 6938
+    },
+    "pt-parceiros-tablet.dc.html": {
+      "expand": "fill",
+      "h": 2970,
+      "page": "pt",
+      "title": "Parceiros · tablet",
+      "w": 834,
+      "x": 8200,
+      "y": 6938
+    },
+    "pt-privacidade-desktop.dc.html": {
+      "expand": "fill",
+      "h": 4076,
+      "page": "pt",
+      "title": "Privacidade · desktop",
+      "w": 1440,
+      "x": 13120,
+      "y": 0
+    },
+    "pt-privacidade-phone.dc.html": {
+      "expand": "fill",
+      "h": 5551,
+      "page": "pt",
+      "title": "Privacidade · phone",
+      "w": 390,
+      "x": 14054,
+      "y": 6938
+    },
+    "pt-privacidade-tablet.dc.html": {
+      "expand": "fill",
+      "h": 4559,
+      "page": "pt",
+      "title": "Privacidade · tablet",
+      "w": 834,
+      "x": 13120,
+      "y": 6938
+    },
+    "pt-sobre-desktop.dc.html": {
+      "expand": "fill",
+      "h": 5328,
+      "page": "pt",
+      "title": "Sobre · desktop",
+      "w": 1440,
+      "x": 1640,
+      "y": 0
+    },
+    "pt-sobre-phone.dc.html": {
+      "expand": "fill",
+      "h": 4900,
+      "page": "pt",
+      "title": "Sobre · phone",
+      "w": 390,
+      "x": 2574,
+      "y": 6938
+    },
+    "pt-sobre-tablet.dc.html": {
+      "expand": "fill",
+      "h": 4259,
+      "page": "pt",
+      "title": "Sobre · tablet",
+      "w": 834,
+      "x": 1640,
+      "y": 6938
+    },
+    "pt-termos-desktop.dc.html": {
+      "expand": "fill",
+      "h": 4146,
+      "page": "pt",
+      "title": "Termos · desktop",
+      "w": 1440,
+      "x": 14760,
+      "y": 0
+    },
+    "pt-termos-phone.dc.html": {
+      "expand": "fill",
+      "h": 5464,
+      "page": "pt",
+      "title": "Termos · phone",
+      "w": 390,
+      "x": 15694,
+      "y": 6938
+    },
+    "pt-termos-tablet.dc.html": {
+      "expand": "fill",
+      "h": 4403,
+      "page": "pt",
+      "title": "Termos · tablet",
+      "w": 834,
+      "x": 14760,
+      "y": 6938
+    },
+    "header-9.dc.html": {
+      "h": 844,
+      "page": "header",
+      "title": "Phone · open menu",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "header-12.dc.html": {
+      "h": 900,
+      "page": "header",
+      "title": "Browser tab icon",
+      "w": 1440,
+      "x": 0,
+      "y": 1100
+    },
+    "header-13.dc.html": {
+      "h": 900,
+      "page": "header",
+      "title": "Icon on a phone",
+      "w": 900,
+      "x": 1560,
+      "y": 1100
+    },
+    "header-14.dc.html": {
+      "h": 630,
+      "page": "header",
+      "title": "Share picture · Portuguese",
+      "w": 1200,
+      "x": 0,
+      "y": 2200
+    },
+    "header-15.dc.html": {
+      "h": 630,
+      "page": "header",
+      "title": "Share picture · English",
+      "w": 1200,
+      "x": 1320,
+      "y": 2200
+    },
+    "header-16.dc.html": {
+      "h": 480,
+      "page": "header",
+      "title": "Shared in a chat",
+      "w": 390,
+      "x": 2640,
+      "y": 2200
+    },
+    "header-17.dc.html": {
+      "h": 640,
+      "page": "header",
+      "title": "Language switch · close up",
+      "w": 1200,
+      "x": 510,
+      "y": 0
+    },
+    "header-23.dc.html": {
+      "h": 720,
+      "page": "header",
+      "title": "Facebook cover",
+      "w": 1640,
+      "x": 0,
+      "y": 3100
+    },
+    "header-24.dc.html": {
+      "h": 520,
+      "page": "header",
+      "title": "Facebook cover · on a computer",
+      "w": 1200,
+      "x": 1760,
+      "y": 3100
+    },
+    "header-25.dc.html": {
+      "h": 430,
+      "page": "header",
+      "title": "Facebook cover · on a phone",
+      "w": 390,
+      "x": 3080,
+      "y": 3100
+    },
+    "manual-01.dc.html": {
+      "h": 1080,
+      "page": "marca",
+      "title": "Brand manual 1 · Cover",
+      "w": 1920,
+      "x": 0,
+      "y": 0
+    },
+    "manual-02.dc.html": {
+      "h": 1080,
+      "page": "marca",
+      "title": "Brand manual 2 · Contents",
+      "w": 1920,
+      "x": 2040,
+      "y": 0
+    },
+    "manual-03.dc.html": {
+      "h": 1080,
+      "page": "marca",
+      "title": "Brand manual 3 · The idea",
+      "w": 1920,
+      "x": 4080,
+      "y": 0
+    },
+    "manual-04.dc.html": {
+      "h": 1080,
+      "page": "marca",
+      "title": "Brand manual 4 · What we are like",
+      "w": 1920,
+      "x": 0,
+      "y": 1240
+    },
+    "manual-05.dc.html": {
+      "h": 1080,
+      "page": "marca",
+      "title": "Brand manual 5 · How we write",
+      "w": 1920,
+      "x": 2040,
+      "y": 1240
+    },
+    "manual-06.dc.html": {
+      "h": 1080,
+      "page": "marca",
+      "title": "Brand manual 6 · The logo",
+      "w": 1920,
+      "x": 4080,
+      "y": 1240
+    },
+    "manual-07.dc.html": {
+      "h": 1080,
+      "page": "marca",
+      "title": "Brand manual 7 · Construction and space",
+      "w": 1920,
+      "x": 0,
+      "y": 2480
+    },
+    "manual-08.dc.html": {
+      "h": 1080,
+      "page": "marca",
+      "title": "Brand manual 8 · Sizes and printing",
+      "w": 1920,
+      "x": 2040,
+      "y": 2480
+    },
+    "manual-09.dc.html": {
+      "h": 1080,
+      "page": "marca",
+      "title": "Brand manual 9 · The six versions",
+      "w": 1920,
+      "x": 4080,
+      "y": 2480
+    },
+    "manual-10.dc.html": {
+      "h": 1080,
+      "page": "marca",
+      "title": "Brand manual 10 · What not to do",
+      "w": 1920,
+      "x": 0,
+      "y": 3720
+    },
+    "manual-11.dc.html": {
+      "h": 1080,
+      "page": "marca",
+      "title": "Brand manual 11 · Colours",
+      "w": 1920,
+      "x": 2040,
+      "y": 3720
+    },
+    "manual-12.dc.html": {
+      "h": 1080,
+      "page": "marca",
+      "title": "Brand manual 12 · Colour pairs",
+      "w": 1920,
+      "x": 4080,
+      "y": 3720
+    },
+    "manual-13.dc.html": {
+      "h": 1080,
+      "page": "marca",
+      "title": "Brand manual 13 · Typeface",
+      "w": 1920,
+      "x": 0,
+      "y": 4960
+    },
+    "manual-14.dc.html": {
+      "h": 1080,
+      "page": "marca",
+      "title": "Brand manual 14 · The logo up close",
+      "w": 1920,
+      "x": 2040,
+      "y": 4960
+    },
+    "manual-15.dc.html": {
+      "h": 1080,
+      "page": "marca",
+      "title": "Brand manual 15 · Photography",
+      "w": 1920,
+      "x": 4080,
+      "y": 4960
+    },
+    "manual-16.dc.html": {
+      "h": 1080,
+      "page": "marca",
+      "title": "Brand manual 16 · People in photos",
+      "w": 1920,
+      "x": 0,
+      "y": 6200
+    },
+    "manual-17.dc.html": {
+      "h": 1080,
+      "page": "marca",
+      "title": "Brand manual 17 · Letter, card, badge",
+      "w": 1920,
+      "x": 2040,
+      "y": 6200
+    },
+    "manual-18.dc.html": {
+      "h": 1080,
+      "page": "marca",
+      "title": "Brand manual 18 · Posters",
+      "w": 1920,
+      "x": 4080,
+      "y": 6200
+    },
+    "manual-19.dc.html": {
+      "h": 1080,
+      "page": "marca",
+      "title": "Brand manual 19 · Car and partners",
+      "w": 1920,
+      "x": 0,
+      "y": 7440
+    },
+    "manual-20.dc.html": {
+      "h": 1080,
+      "page": "marca",
+      "title": "Brand manual 20 · Screens",
+      "w": 1920,
+      "x": 2040,
+      "y": 7440
+    },
+    "manual-21.dc.html": {
+      "h": 1080,
+      "page": "marca",
+      "title": "Brand manual 21 · Files",
+      "w": 1920,
+      "x": 4080,
+      "y": 7440
+    },
+    "estado-menu-phone.dc.html": {
+      "expand": "fill",
+      "h": 844,
+      "page": "states",
+      "title": "Menu, open · phone",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "estado-dias-phone.dc.html": {
+      "expand": "fill",
+      "h": 1439,
+      "page": "states",
+      "title": "Dar um dia · days chosen · phone",
+      "w": 390,
+      "x": 520,
+      "y": 0
+    },
+    "estado-erros-phone.dc.html": {
+      "expand": "fill",
+      "h": 1747,
+      "page": "states",
+      "title": "Dar um dia · errors · phone",
+      "w": 390,
+      "x": 1040,
+      "y": 0
+    },
+    "estado-verificacao-phone.dc.html": {
+      "expand": "fill",
+      "h": 1563,
+      "page": "states",
+      "title": "Dar um dia · spam check · phone",
+      "w": 390,
+      "x": 1560,
+      "y": 0
+    },
+    "estado-enviar-phone.dc.html": {
+      "expand": "fill",
+      "h": 1439,
+      "page": "states",
+      "title": "Dar um dia · sending · phone",
+      "w": 390,
+      "x": 2080,
+      "y": 0
+    },
+    "estado-falhou-phone.dc.html": {
+      "expand": "fill",
+      "h": 1621,
+      "page": "states",
+      "title": "Dar um dia · not sent · phone",
+      "w": 390,
+      "x": 2600,
+      "y": 0
+    },
+    "estado-semjs-phone.dc.html": {
+      "expand": "fill",
+      "h": 444,
+      "page": "states",
+      "title": "Dar um dia · without JavaScript · phone",
+      "w": 390,
+      "x": 3120,
+      "y": 0
+    },
+    "estado-fim-dar-phone.dc.html": {
+      "expand": "fill",
+      "h": 670,
+      "page": "states",
+      "title": "Dar um dia · thank you · phone",
+      "w": 390,
+      "x": 3640,
+      "y": 0
+    },
+    "estado-erros-contacto-phone.dc.html": {
+      "expand": "fill",
+      "h": 1972,
+      "page": "states",
+      "title": "Contacto · errors · phone",
+      "w": 390,
+      "x": 4160,
+      "y": 0
+    },
+    "estado-fim-contacto-phone.dc.html": {
+      "expand": "fill",
+      "h": 720,
+      "page": "states",
+      "title": "Contacto · thank you · phone",
+      "w": 390,
+      "x": 4680,
+      "y": 0
+    },
+    "estado-erros-parceiros-phone.dc.html": {
+      "expand": "fill",
+      "h": 1600,
+      "page": "states",
+      "title": "Parceiros · errors · phone",
+      "w": 390,
+      "x": 5200,
+      "y": 0
+    },
+    "estado-fim-parceiros-phone.dc.html": {
+      "expand": "fill",
+      "h": 750,
+      "page": "states",
+      "title": "Parceiros · thank you · phone",
+      "w": 390,
+      "x": 5720,
+      "y": 0
+    },
+    "estado-dias-desktop.dc.html": {
+      "expand": "fill",
+      "h": 827,
+      "page": "states",
+      "title": "Dar um dia · days chosen · desktop",
+      "w": 1440,
+      "x": 0,
+      "y": 2560
+    },
+    "estado-erros-desktop.dc.html": {
+      "expand": "fill",
+      "h": 1034,
+      "page": "states",
+      "title": "Dar um dia · errors · desktop",
+      "w": 1440,
+      "x": 1600,
+      "y": 2560
+    },
+    "estado-verificacao-desktop.dc.html": {
+      "expand": "fill",
+      "h": 956,
+      "page": "states",
+      "title": "Dar um dia · spam check · desktop",
+      "w": 1440,
+      "x": 3200,
+      "y": 2560
+    },
+    "estado-enviar-desktop.dc.html": {
+      "expand": "fill",
+      "h": 827,
+      "page": "states",
+      "title": "Dar um dia · sending · desktop",
+      "w": 1440,
+      "x": 4800,
+      "y": 2560
+    },
+    "estado-falhou-desktop.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "states",
+      "title": "Dar um dia · not sent · desktop",
+      "w": 1440,
+      "x": 0,
+      "y": 3757
+    },
+    "estado-semjs-desktop.dc.html": {
+      "expand": "fill",
+      "h": 362,
+      "page": "states",
+      "title": "Dar um dia · without JavaScript · desktop",
+      "w": 1440,
+      "x": 1600,
+      "y": 3757
+    },
+    "estado-fim-dar-desktop.dc.html": {
+      "expand": "fill",
+      "h": 830,
+      "page": "states",
+      "title": "Dar um dia · thank you · desktop",
+      "w": 1440,
+      "x": 3200,
+      "y": 3757
+    },
+    "estado-fim-contacto-desktop.dc.html": {
+      "expand": "fill",
+      "h": 860,
+      "page": "states",
+      "title": "Contacto · thank you · desktop",
+      "w": 1440,
+      "x": 0,
+      "y": 4919
+    },
+    "estado-fim-parceiros-desktop.dc.html": {
+      "expand": "fill",
+      "h": 910,
+      "page": "states",
+      "title": "Parceiros · thank you · desktop",
+      "w": 1440,
+      "x": 1600,
+      "y": 4919
+    },
+    "estado-controlos.dc.html": {
+      "expand": "fill",
+      "h": 1222,
+      "page": "states",
+      "title": "Buttons, links, days and fields",
+      "w": 1984,
+      "x": 0,
+      "y": 6429
+    },
+    "estado-emails.dc.html": {
+      "expand": "fill",
+      "h": 867,
+      "page": "states",
+      "title": "Emails the organisation gets",
+      "w": 1984,
+      "x": 2144,
+      "y": 6429
+    },
+    "download-1440.dc.html": {
+      "h": 6526,
+      "page": "marca",
+      "title": "Download page · computer",
+      "w": 1440,
+      "x": 0,
+      "y": 10400
+    },
+    "download-834.dc.html": {
+      "h": 5024,
+      "page": "marca",
+      "title": "Download page · tablet",
+      "w": 834,
+      "x": 1680,
+      "y": 10400
+    },
+    "download-390.dc.html": {
+      "h": 6937,
+      "page": "marca",
+      "title": "Download page · phone",
+      "w": 390,
+      "x": 2754,
+      "y": 10400
+    },
+    "manual-phone-1.dc.html": {
+      "h": 5920,
+      "page": "marca",
+      "title": "Brand manual · phone, pages 1 to 6",
+      "w": 390,
+      "x": 0,
+      "y": 19080
+    },
+    "manual-phone-2.dc.html": {
+      "h": 6358,
+      "page": "marca",
+      "title": "Brand manual · phone, pages 7 to 12",
+      "w": 390,
+      "x": 550,
+      "y": 19080
+    },
+    "manual-phone-3.dc.html": {
+      "h": 4888,
+      "page": "marca",
+      "title": "Brand manual · phone, pages 13 to 16",
+      "w": 390,
+      "x": 1100,
+      "y": 19080
+    },
+    "manual-phone-4.dc.html": {
+      "h": 5643,
+      "page": "marca",
+      "title": "Brand manual · phone, pages 17 to 21",
+      "w": 390,
+      "x": 1650,
+      "y": 19080
+    },
+    "manual-tablet-1.dc.html": {
+      "h": 6970,
+      "page": "marca",
+      "title": "Brand manual · tablet, pages 1 to 8",
+      "w": 834,
+      "x": 2440,
+      "y": 19080
+    },
+    "manual-tablet-2.dc.html": {
+      "h": 7042,
+      "page": "marca",
+      "title": "Brand manual · tablet, pages 9 to 15",
+      "w": 834,
+      "x": 3514,
+      "y": 19080
+    },
+    "manual-tablet-3.dc.html": {
+      "h": 6735,
+      "page": "marca",
+      "title": "Brand manual · tablet, pages 16 to 21",
+      "w": 834,
+      "x": 4588,
+      "y": 19080
+    },
+    "colours-7.dc.html": {
+      "h": 1080,
+      "page": "colours",
+      "title": "7 · Only on the website: forms, button and night",
+      "w": 2280,
+      "x": 0,
+      "y": 2800
+    },
+    "system-1.dc.html": {
+      "h": 1150,
+      "page": "system",
+      "title": "1 · Nine text sizes",
+      "w": 2280,
+      "x": 0,
+      "y": 0
+    },
+    "system-10.dc.html": {
+      "h": 1060,
+      "page": "system",
+      "title": "10 · Long words, missing things",
+      "w": 2280,
+      "x": 2400,
+      "y": 3100
+    },
+    "system-2.dc.html": {
+      "h": 1120,
+      "page": "system",
+      "title": "2 · Space, corners, lines, night, speed",
+      "w": 2280,
+      "x": 2400,
+      "y": 0
+    },
+    "system-3.dc.html": {
+      "h": 1250,
+      "page": "system",
+      "title": "3 · Between the drawn widths",
+      "w": 2280,
+      "x": 0,
+      "y": 1500
+    },
+    "system-4.dc.html": {
+      "h": 2400,
+      "page": "system",
+      "title": "4 · Tested at widths nobody drew",
+      "w": 2280,
+      "x": 0,
+      "y": 3100
+    },
+    "system-5.dc.html": {
+      "h": 1130,
+      "page": "system",
+      "title": "5 · What differs on purpose, and stays",
+      "w": 2280,
+      "x": 2400,
+      "y": 1500
+    },
+    "system-6.dc.html": {
+      "h": 1640,
+      "page": "system",
+      "title": "6 · Parts: top and bottom of the page",
+      "w": 2280,
+      "x": 0,
+      "y": 5750
+    },
+    "system-7.dc.html": {
+      "h": 2110,
+      "page": "system",
+      "title": "7 · Parts: buttons and forms",
+      "w": 2280,
+      "x": 2400,
+      "y": 5750
+    },
+    "system-8.dc.html": {
+      "h": 2110,
+      "page": "system",
+      "title": "8 · Parts: lists, cards and photos",
+      "w": 2280,
+      "x": 0,
+      "y": 8200
+    },
+    "system-9.dc.html": {
+      "h": 1640,
+      "page": "system",
+      "title": "9 · Parts: the day in pictures",
+      "w": 2280,
+      "x": 2400,
+      "y": 8200
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-24T12:34:25Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "page": "pt",
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "header-n",
+    "header-t",
+    "header-q",
+    "colours-t",
+    "colours-q",
+    "logo-t",
+    "logo-q",
+    "pt-t-index",
+    "pt-t-sobre",
+    "pt-t-centro",
+    "pt-t-ajudar",
+    "pt-t-dar",
+    "pt-t-parceiros",
+    "pt-t-contacto",
+    "pt-t-404",
+    "pt-t-privacidade",
+    "pt-t-termos",
+    "pt-t-cookies",
+    "en-t-index",
+    "en-t-sobre",
+    "en-t-centro",
+    "en-t-ajudar",
+    "en-t-dar",
+    "en-t-parceiros",
+    "en-t-contacto",
+    "en-t-404",
+    "en-t-privacidade",
+    "en-t-termos",
+    "en-t-cookies",
+    "card-index",
+    "card-centro",
+    "card-dar",
+    "card-ajudar",
+    "card-parceiros",
+    "card-contacto",
+    "card-sobre",
+    "card-404",
+    "card-privacidade",
+    "card-termos",
+    "card-cookies",
+    "how",
+    "header-c",
+    "marca-t",
+    "marca-q",
+    "st-t-phone",
+    "st-t-desktop",
+    "st-t-parts",
+    "st-how",
+    "marca-d",
+    "marca-e",
+    "marca-f",
+    "marca-g",
+    "system-t",
+    "system-q",
+    "system-how"
+  ],
+  "notes": {
+    "card-404": {
+      "fill": "green",
+      "page": "pt",
+      "size": 64,
+      "text": "Accepted",
+      "w": 460,
+      "x": 11480,
+      "y": -764
+    },
+    "card-ajudar": {
+      "fill": "green",
+      "page": "pt",
+      "size": 64,
+      "text": "Accepted",
+      "w": 460,
+      "x": 4920,
+      "y": -764
+    },
+    "card-centro": {
+      "fill": "green",
+      "page": "pt",
+      "size": 64,
+      "text": "Accepted",
+      "w": 460,
+      "x": 3280,
+      "y": -764
+    },
+    "card-contacto": {
+      "fill": "green",
+      "page": "pt",
+      "size": 64,
+      "text": "Accepted",
+      "w": 460,
+      "x": 9840,
+      "y": -764
+    },
+    "card-cookies": {
+      "fill": "green",
+      "page": "pt",
+      "size": 64,
+      "text": "Accepted",
+      "w": 460,
+      "x": 16400,
+      "y": -764
+    },
+    "card-dar": {
+      "fill": "green",
+      "page": "pt",
+      "size": 64,
+      "text": "Accepted",
+      "w": 460,
+      "x": 6560,
+      "y": -764
+    },
+    "card-index": {
+      "fill": "green",
+      "page": "pt",
+      "size": 64,
+      "text": "Accepted",
+      "w": 460,
+      "x": 0,
+      "y": -764
+    },
+    "card-parceiros": {
+      "fill": "green",
+      "page": "pt",
+      "size": 64,
+      "text": "Accepted",
+      "w": 460,
+      "x": 8200,
+      "y": -764
+    },
+    "card-privacidade": {
+      "fill": "green",
+      "page": "pt",
+      "size": 64,
+      "text": "Accepted",
+      "w": 460,
+      "x": 13120,
+      "y": -764
+    },
+    "card-sobre": {
+      "fill": "green",
+      "page": "pt",
+      "size": 64,
+      "text": "Accepted",
+      "w": 460,
+      "x": 1640,
+      "y": -764
+    },
+    "card-termos": {
+      "fill": "green",
+      "page": "pt",
+      "size": 64,
+      "text": "Accepted",
+      "w": 460,
+      "x": 14760,
+      "y": -764
+    },
+    "colours-q": {
+      "fill": "green",
+      "page": "colours",
+      "size": 64,
+      "text": "Accepted on 24 December: five colours from the logo, plus yellow for buttons, sand for the page and deep blue for dark areas.",
+      "w": 960,
+      "x": -1160,
+      "y": 0
+    },
+    "colours-t": {
+      "kind": "title1",
+      "maxW": 5000,
+      "page": "colours",
+      "size": 260,
+      "text": "Colours",
+      "x": 0,
+      "y": -680
+    },
+    "en-t-404": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "en",
+      "size": 260,
+      "text": "404",
+      "w": 240,
+      "x": 11480,
+      "y": -470
+    },
+    "en-t-ajudar": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "en",
+      "size": 260,
+      "text": "Ajudar",
+      "w": 240,
+      "x": 4920,
+      "y": -470
+    },
+    "en-t-centro": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "en",
+      "size": 260,
+      "text": "O centro",
+      "w": 240,
+      "x": 3280,
+      "y": -470
+    },
+    "en-t-contacto": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "en",
+      "size": 260,
+      "text": "Contacto",
+      "w": 240,
+      "x": 9840,
+      "y": -470
+    },
+    "en-t-cookies": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "en",
+      "size": 260,
+      "text": "Cookies",
+      "w": 240,
+      "x": 16400,
+      "y": -470
+    },
+    "en-t-dar": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "en",
+      "size": 260,
+      "text": "Dar um dia",
+      "w": 240,
+      "x": 6560,
+      "y": -470
+    },
+    "en-t-index": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "en",
+      "size": 260,
+      "text": "Home",
+      "w": 240,
+      "x": 0,
+      "y": -470
+    },
+    "en-t-parceiros": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "en",
+      "size": 260,
+      "text": "Parceiros",
+      "w": 240,
+      "x": 8200,
+      "y": -470
+    },
+    "en-t-privacidade": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "en",
+      "size": 260,
+      "text": "Privacidade",
+      "w": 240,
+      "x": 13120,
+      "y": -470
+    },
+    "en-t-sobre": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "en",
+      "size": 260,
+      "text": "Sobre",
+      "w": 240,
+      "x": 1640,
+      "y": -470
+    },
+    "en-t-termos": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "en",
+      "size": 260,
+      "text": "Termos",
+      "w": 240,
+      "x": 14760,
+      "y": -470
+    },
+    "header-q": {
+      "fill": "green",
+      "page": "header",
+      "size": 64,
+      "text": "Done on 25 December: the header, the language switch and the footer are on all pages, for computer, tablet and phone. See Português and English.",
+      "w": 960,
+      "x": -1160,
+      "y": 0
+    },
+    "header-t": {
+      "kind": "title1",
+      "maxW": 5000,
+      "page": "header",
+      "size": 260,
+      "text": "Header, footer, icons",
+      "x": 0,
+      "y": -680
+    },
+    "how": {
+      "fill": "blue",
+      "page": "pt",
+      "size": 64,
+      "text": "One column per page: desktop on top, tablet and phone below. Only the latest version is on this canvas. Final polish on 25 December, on every page, now with the design system applied. The menu, form errors, thank you pages and emails are on the page States.",
+      "w": 960,
+      "x": -1160,
+      "y": 0
+    },
+    "logo-q": {
+      "fill": "green",
+      "page": "logo",
+      "size": 64,
+      "text": "Accepted on 24 December. The heart is always red. Only version 6 has no red: for one real ink, like a stamp, and on a red background.",
+      "w": 960,
+      "x": -1160,
+      "y": 0
+    },
+    "logo-t": {
+      "kind": "title1",
+      "maxW": 5000,
+      "page": "logo",
+      "size": 260,
+      "text": "Logo",
+      "x": 0,
+      "y": -680
+    },
+    "pt-t-404": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "pt",
+      "size": 260,
+      "text": "404",
+      "w": 240,
+      "x": 11480,
+      "y": -470
+    },
+    "pt-t-ajudar": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "pt",
+      "size": 260,
+      "text": "Ajudar",
+      "w": 240,
+      "x": 4920,
+      "y": -470
+    },
+    "pt-t-centro": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "pt",
+      "size": 260,
+      "text": "O centro",
+      "w": 240,
+      "x": 3280,
+      "y": -470
+    },
+    "pt-t-contacto": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "pt",
+      "size": 260,
+      "text": "Contacto",
+      "w": 240,
+      "x": 9840,
+      "y": -470
+    },
+    "pt-t-cookies": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "pt",
+      "size": 260,
+      "text": "Cookies",
+      "w": 240,
+      "x": 16400,
+      "y": -470
+    },
+    "pt-t-dar": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "pt",
+      "size": 260,
+      "text": "Dar um dia",
+      "w": 240,
+      "x": 6560,
+      "y": -470
+    },
+    "pt-t-index": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "pt",
+      "size": 260,
+      "text": "Home",
+      "w": 240,
+      "x": 0,
+      "y": -470
+    },
+    "pt-t-parceiros": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "pt",
+      "size": 260,
+      "text": "Parceiros",
+      "w": 240,
+      "x": 8200,
+      "y": -470
+    },
+    "pt-t-privacidade": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "pt",
+      "size": 260,
+      "text": "Privacidade",
+      "w": 240,
+      "x": 13120,
+      "y": -470
+    },
+    "pt-t-sobre": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "pt",
+      "size": 260,
+      "text": "Sobre",
+      "w": 240,
+      "x": 1640,
+      "y": -470
+    },
+    "pt-t-termos": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "pt",
+      "size": 260,
+      "text": "Termos",
+      "w": 240,
+      "x": 14760,
+      "y": -470
+    },
+    "header-n": {
+      "fill": "green",
+      "page": "header",
+      "size": 64,
+      "text": "Accepted on 25 December: the browser and phone icons, and the share picture. The final files are made.",
+      "w": 960,
+      "x": -1160,
+      "y": 1100
+    },
+    "header-c": {
+      "fill": "green",
+      "page": "header",
+      "size": 64,
+      "text": "Chosen on 25 December: the Facebook cover with the logo as the sun. The final file is made.",
+      "w": 960,
+      "x": -1160,
+      "y": 3100
+    },
+    "marca-t": {
+      "kind": "title1",
+      "maxW": 5000,
+      "page": "marca",
+      "size": 260,
+      "text": "Brand manual",
+      "x": 0,
+      "y": -680
+    },
+    "marca-q": {
+      "fill": "green",
+      "page": "marca",
+      "size": 64,
+      "text": "Direction accepted on 25 December: the brand manual, 21 pages in Portuguese. Read it row by row.",
+      "w": 960,
+      "x": -1160,
+      "y": 0
+    },
+    "st-t-phone": {
+      "page": "states",
+      "kind": "title1",
+      "maxW": 3000,
+      "size": 260,
+      "text": "Phone",
+      "w": 240,
+      "x": 0,
+      "y": -470
+    },
+    "st-t-desktop": {
+      "page": "states",
+      "kind": "title1",
+      "maxW": 3000,
+      "size": 260,
+      "text": "Desktop",
+      "w": 240,
+      "x": 0,
+      "y": 2090
+    },
+    "st-t-parts": {
+      "page": "states",
+      "kind": "title1",
+      "maxW": 3000,
+      "size": 260,
+      "text": "Parts and emails",
+      "w": 240,
+      "x": 0,
+      "y": 5959
+    },
+    "st-how": {
+      "page": "states",
+      "fill": "blue",
+      "size": 64,
+      "text": "What a visitor only sees at certain moments: the open menu, a form with errors, the spam check, sending, a message that did not go out, the thank you pages, and a browser without JavaScript. Drawn in Portuguese here. The English pages have the same states.",
+      "w": 960,
+      "x": -1160,
+      "y": 0
+    },
+    "marca-d": {
+      "kind": "title1",
+      "maxW": 5000,
+      "page": "marca",
+      "size": 260,
+      "text": "Download page",
+      "x": 0,
+      "y": 9720
+    },
+    "marca-e": {
+      "fill": "green",
+      "page": "marca",
+      "size": 64,
+      "text": "Accepted on 25 December: the page where people take the right logo file. Computer, tablet and phone.",
+      "w": 960,
+      "x": -1160,
+      "y": 10400
+    },
+    "marca-f": {
+      "kind": "title1",
+      "maxW": 5000,
+      "page": "marca",
+      "size": 260,
+      "text": "Brand manual on a phone",
+      "x": 0,
+      "y": 18400
+    },
+    "marca-g": {
+      "fill": "green",
+      "page": "marca",
+      "size": 64,
+      "text": "Accepted on 25 December: the same manual, laid out for a phone and a tablet. It is one long page, shown here in parts.",
+      "w": 960,
+      "x": -1160,
+      "y": 19080
+    },
+    "system-t": {
+      "kind": "title1",
+      "maxW": 5000,
+      "page": "system",
+      "size": 260,
+      "text": "Design system",
+      "x": 0,
+      "y": -680
+    },
+    "system-q": {
+      "fill": "green",
+      "page": "system",
+      "size": 64,
+      "text": "Accepted on 25 December, all ten boards. The 22 pages follow this system. The rules for the build are in DESIGN.md.",
+      "w": 960,
+      "x": -1160,
+      "y": 0
+    },
+    "system-how": {
+      "fill": "blue",
+      "page": "system",
+      "size": 64,
+      "text": "The palette is on the page “Colours”. Buttons, days and fields in every state are on the page “States”.",
+      "w": 960,
+      "x": -1160,
+      "y": 5750
+    }
+  },
+  "order": [
+    "header-9.dc.html",
+    "header-12.dc.html",
+    "header-13.dc.html",
+    "header-14.dc.html",
+    "header-15.dc.html",
+    "header-16.dc.html",
+    "header-17.dc.html",
+    "logo-1.dc.html",
+    "logo-2.dc.html",
+    "logo-3.dc.html",
+    "logo-4.dc.html",
+    "logo-5.dc.html",
+    "logo-10.dc.html",
+    "logo-6.dc.html",
+    "logo-7.dc.html",
+    "logo-9.dc.html",
+    "logo-8.dc.html",
+    "colours-1.dc.html",
+    "colours-2.dc.html",
+    "colours-3.dc.html",
+    "colours-4.dc.html",
+    "colours-5.dc.html",
+    "colours-6.dc.html",
+    "colours-7.dc.html",
+    "Main.dc.html",
+    "pt-home-tablet.dc.html",
+    "pt-home-phone.dc.html",
+    "pt-sobre-desktop.dc.html",
+    "pt-sobre-tablet.dc.html",
+    "pt-sobre-phone.dc.html",
+    "pt-centro-desktop.dc.html",
+    "pt-centro-tablet.dc.html",
+    "pt-centro-phone.dc.html",
+    "pt-ajudar-desktop.dc.html",
+    "pt-ajudar-tablet.dc.html",
+    "pt-ajudar-phone.dc.html",
+    "pt-dar-desktop.dc.html",
+    "pt-dar-tablet.dc.html",
+    "pt-dar-phone.dc.html",
+    "pt-parceiros-desktop.dc.html",
+    "pt-parceiros-tablet.dc.html",
+    "pt-parceiros-phone.dc.html",
+    "pt-contacto-desktop.dc.html",
+    "pt-contacto-tablet.dc.html",
+    "pt-contacto-phone.dc.html",
+    "pt-404-desktop.dc.html",
+    "pt-404-tablet.dc.html",
+    "pt-404-phone.dc.html",
+    "pt-privacidade-desktop.dc.html",
+    "pt-privacidade-tablet.dc.html",
+    "pt-privacidade-phone.dc.html",
+    "pt-termos-desktop.dc.html",
+    "pt-termos-tablet.dc.html",
+    "pt-termos-phone.dc.html",
+    "pt-cookies-desktop.dc.html",
+    "pt-cookies-tablet.dc.html",
+    "pt-cookies-phone.dc.html",
+    "en-home-desktop.dc.html",
+    "en-home-tablet.dc.html",
+    "en-home-phone.dc.html",
+    "en-sobre-desktop.dc.html",
+    "en-sobre-tablet.dc.html",
+    "en-sobre-phone.dc.html",
+    "en-centro-desktop.dc.html",
+    "en-centro-tablet.dc.html",
+    "en-centro-phone.dc.html",
+    "en-ajudar-desktop.dc.html",
+    "en-ajudar-tablet.dc.html",
+    "en-ajudar-phone.dc.html",
+    "en-dar-desktop.dc.html",
+    "en-dar-tablet.dc.html",
+    "en-dar-phone.dc.html",
+    "en-parceiros-desktop.dc.html",
+    "en-parceiros-tablet.dc.html",
+    "en-parceiros-phone.dc.html",
+    "en-contacto-desktop.dc.html",
+    "en-contacto-tablet.dc.html",
+    "en-contacto-phone.dc.html",
+    "en-404-desktop.dc.html",
+    "en-404-tablet.dc.html",
+    "en-404-phone.dc.html",
+    "en-privacidade-desktop.dc.html",
+    "en-privacidade-tablet.dc.html",
+    "en-privacidade-phone.dc.html",
+    "en-termos-desktop.dc.html",
+    "en-termos-tablet.dc.html",
+    "en-termos-phone.dc.html",
+    "en-cookies-desktop.dc.html",
+    "en-cookies-tablet.dc.html",
+    "en-cookies-phone.dc.html",
+    "header-23.dc.html",
+    "header-24.dc.html",
+    "header-25.dc.html",
+    "manual-01.dc.html",
+    "manual-02.dc.html",
+    "manual-03.dc.html",
+    "manual-04.dc.html",
+    "manual-05.dc.html",
+    "manual-06.dc.html",
+    "manual-07.dc.html",
+    "manual-08.dc.html",
+    "manual-09.dc.html",
+    "manual-10.dc.html",
+    "manual-11.dc.html",
+    "manual-12.dc.html",
+    "manual-13.dc.html",
+    "manual-14.dc.html",
+    "manual-15.dc.html",
+    "manual-16.dc.html",
+    "manual-17.dc.html",
+    "manual-18.dc.html",
+    "manual-19.dc.html",
+    "manual-20.dc.html",
+    "manual-21.dc.html",
+    "estado-menu-phone.dc.html",
+    "estado-dias-phone.dc.html",
+    "estado-erros-phone.dc.html",
+    "estado-verificacao-phone.dc.html",
+    "estado-enviar-phone.dc.html",
+    "estado-falhou-phone.dc.html",
+    "estado-semjs-phone.dc.html",
+    "estado-fim-dar-phone.dc.html",
+    "estado-erros-contacto-phone.dc.html",
+    "estado-fim-contacto-phone.dc.html",
+    "estado-erros-parceiros-phone.dc.html",
+    "estado-fim-parceiros-phone.dc.html",
+    "estado-dias-desktop.dc.html",
+    "estado-erros-desktop.dc.html",
+    "estado-verificacao-desktop.dc.html",
+    "estado-enviar-desktop.dc.html",
+    "estado-falhou-desktop.dc.html",
+    "estado-semjs-desktop.dc.html",
+    "estado-fim-dar-desktop.dc.html",
+    "estado-fim-contacto-desktop.dc.html",
+    "estado-fim-parceiros-desktop.dc.html",
+    "estado-controlos.dc.html",
+    "estado-emails.dc.html",
+    "download-1440.dc.html",
+    "download-834.dc.html",
+    "download-390.dc.html",
+    "manual-phone-1.dc.html",
+    "manual-phone-2.dc.html",
+    "manual-phone-3.dc.html",
+    "manual-phone-4.dc.html",
+    "manual-tablet-1.dc.html",
+    "manual-tablet-2.dc.html",
+    "manual-tablet-3.dc.html",
+    "system-1.dc.html",
+    "system-10.dc.html",
+    "system-2.dc.html",
+    "system-3.dc.html",
+    "system-4.dc.html",
+    "system-5.dc.html",
+    "system-6.dc.html",
+    "system-7.dc.html",
+    "system-8.dc.html",
+    "system-9.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "logo",
+      "name": "Logo"
+    },
+    {
+      "id": "colours",
+      "name": "Colours"
+    },
+    {
+      "id": "header",
+      "name": "Header, footer, icons"
+    },
+    {
+      "id": "pt",
+      "name": "Português"
+    },
+    {
+      "id": "en",
+      "name": "English"
+    },
+    {
+      "id": "states",
+      "name": "States"
+    },
+    {
+      "id": "marca",
+      "name": "Marca"
+    },
+    {
+      "id": "system",
+      "name": "Design system"
+    }
+  ],
+  "title": "DI MI PA BÔS website"
+}

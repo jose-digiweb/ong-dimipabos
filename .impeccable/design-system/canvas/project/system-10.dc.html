@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>10 · Long words, missing things</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rosario:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff;font-family:Rosario,system-ui,sans-serif;font-variant-numeric:lining-nums}
+a{color:#423235}a:hover{color:#423235}
+</style>
+</helmet>
+<div style="width: 2280px; height: 1060px; box-sizing: border-box; padding: 64px 60px; background: #ffffff; color: #423235; font-family: Rosario, system-ui, sans-serif; font-size: 27px; line-height: 1.4">
+<h2 style="margin: 0 0 14px; font-size: 52px; line-height: 1.1; font-weight: 600; letter-spacing: -.018em">What happens when the content is not perfect</h2><p style="margin: 0 0 36px; max-width: 1900px; color: #655655">Tried on purpose with long names, long addresses, a missing photo and missing texts.</p><div style="display: flex; flex-wrap: wrap; gap: 48px 36px"><div style="width: 513px"><img src="pictures/sistema-worst-email.jpg" alt="Long address" style="display: block; width: 513px; height: 420px; border-radius: 12px"><h3 style="margin: 18px 0 6px; font-size: 32px; line-height: 1.2; font-weight: 600">Long address</h3><p style="margin: 0; font-size: 26px; line-height: 1.38">Breaks inside its own row. The page never scrolls sideways.</p></div><div style="width: 513px"><img src="pictures/sistema-worst-erro.jpg" alt="Long error note" style="display: block; width: 513px; height: 420px; border-radius: 12px"><h3 style="margin: 18px 0 6px; font-size: 32px; line-height: 1.2; font-weight: 600">Long error note</h3><p style="margin: 0; font-size: 26px; line-height: 1.38">Wraps under its field. The next field moves down.</p></div><div style="width: 513px"><img src="pictures/sistema-worst-dias.jpg" alt="Many days chosen" style="display: block; width: 513px; height: 420px; border-radius: 12px"><h3 style="margin: 18px 0 6px; font-size: 32px; line-height: 1.2; font-weight: 600">Many days chosen</h3><p style="margin: 0; font-size: 26px; line-height: 1.38">On Dar the button counts them. It never lists them all.</p></div><div style="width: 513px"><img src="pictures/sistema-worst-foto.jpg" alt="Missing photo" style="display: block; width: 513px; height: 420px; border-radius: 12px"><h3 style="margin: 18px 0 6px; font-size: 32px; line-height: 1.2; font-weight: 600">Missing photo</h3><p style="margin: 0; font-size: 26px; line-height: 1.38">Its place stays, in light brown, with the description of the photo as text.</p></div></div><div style="display: flex; gap: 36px; margin-top: 48px"><div style="width: 513px; box-sizing: border-box; border-top: 1.5px solid rgba(66,50,53,.25); padding-top: 20px"><b style="font-weight: 600; font-size: 30px">Long words</b><p style="margin: 6px 0 0; font-size: 26px; line-height: 1.38">Titles in narrow columns break with a hyphen, following Portuguese or English rules.</p></div><div style="width: 513px; box-sizing: border-box; border-top: 1.5px solid rgba(66,50,53,.25); padding-top: 20px"><b style="font-weight: 600; font-size: 30px">Missing text</b><p style="margin: 6px 0 0; font-size: 26px; line-height: 1.38">A card or row without text closes up. No empty line, no dash.</p></div><div style="width: 513px; box-sizing: border-box; border-top: 1.5px solid rgba(66,50,53,.25); padding-top: 20px"><b style="font-weight: 600; font-size: 30px">Bigger letters</b><p style="margin: 6px 0 0; font-size: 26px; line-height: 1.38">Text follows the letter size people set in their browser. Rows and buttons wrap. Tested at 125%, and at 200% on a phone.</p></div><div style="width: 513px; box-sizing: border-box; border-top: 1.5px solid rgba(66,50,53,.25); padding-top: 20px"><b style="font-weight: 600; font-size: 30px">No JavaScript, no motion</b><p style="margin: 6px 0 0; font-size: 26px; line-height: 1.38">The page reads the same. Without JavaScript the forms point to WhatsApp and email.</p></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2280,"height":1060}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

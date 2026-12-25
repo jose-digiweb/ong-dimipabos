@@ -1,0 +1,80 @@
+/* fluid layer: how the pages behave between and beyond the drawn widths. --k = window / drawn width (scene scale), --c = how much further the scenery must reach when --k has stopped.
+   In the trial a small script sets both. In the build they come from CSS (see DESIGN.md). Rule: scenes scale like a picture; words, fields and buttons keep their own size. */
+:root{--m:max(var(--s-margin),calc(50vw - 648px))!important}
+.hero{zoom:var(--k)}
+.hero header,.say>:not(.water),.water>.ls{zoom:calc(1/var(--k))}
+.shore,.river svg,.far svg,.dusk .bank{width:100%!important;left:0!important}
+.river,.edge{zoom:var(--k)}
+.wide{width:100vw!important}
+footer{padding-left:var(--m)!important;padding-right:var(--m)!important}
+img{max-width:none}
+.g label,.days label,.wk>*{display:block;width:100%}.g span,.wk span{display:flex!important}.days span{display:grid!important}
+/* columns: the drawn proportions, never fixed pixels */
+@media(min-width:701px){
+.hero .lgr{width:calc(var(--lg)*var(--k))!important;height:calc(var(--lg)*var(--k))!important;margin-top:calc(var(--lt)*var(--k))!important}
+:root{--lg:150px;--lt:16px;--gap:clamp(24px,calc(-75.089px + 11.8812vw),96px)}
+.p-index{--lg:250px;--lt:104px}
+header .n1{padding-right:clamp(22px,calc(-26px + 6.25vw),64px)!important}header .n2{padding-left:clamp(22px,calc(-26px + 6.25vw),64px)!important}header .n1,header .n2{gap:clamp(20px,calc(-2px + 2.64vw),36px)!important}
+form,.back{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:var(--gap)!important;justify-content:normal!important}
+.p-index .pick{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:var(--gap)!important}
+.p-index .days{width:100%!important;max-width:548px}
+.g,.p-index .days .g,.wk{grid-template-columns:repeat(7,clamp(44px,calc((100% - 24px)/7),64px))!important;justify-content:space-between!important;column-gap:0!important}
+.g span,.days span,.p-index .days span,.wk span{width:100%!important;height:auto!important;aspect-ratio:1}
+.wk,.site{width:100%!important;max-width:592px}.site{height:auto!important;aspect-ratio:592/162;object-fit:cover}
+.ways>ul>li{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+.gd{grid-template-columns:repeat(4,minmax(0,136px))!important}.gd img{width:100%!important;height:auto!important;aspect-ratio:4/3;object-fit:cover}
+.how figure img,.p-sobre .how figure img{width:100%!important;height:auto!important;aspect-ratio:1296/600}
+.p-sobre .pub .fs{grid-template-columns:2.148fr 1fr!important}.p-sobre .pub img{width:100%!important}
+.p-sobre .sim{grid-template-columns:5fr 7fr!important;gap:clamp(48px,calc(-34px + 9.9vw),108px)!important}.sim svg,.sim img{max-width:100%;height:auto}
+.p-sobre .who{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(32px,calc(11px + 2.6vw),48px)!important}.p-sobre .who img{width:100%!important;height:auto!important}
+.doc{grid-template-columns:minmax(0,416fr) minmax(0,814fr)!important}.doc p,.doc li{max-width:35em}
+.p-centro .rooms{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+form>.care{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+.p-centro .pan{width:100vw!important}}
+@media(min-width:701px) and (max-width:1100px){.p-centro .pan{height:calc(371px*var(--k))!important}.p-index .far{height:calc(330px*var(--k))!important}.p-index .far svg{height:calc(272px*var(--k))!important}.p-index .far p{top:calc(180px*var(--k))!important}
+.p-index .dusk{height:auto!important;min-height:calc(690px*var(--k));padding-bottom:calc(76px*var(--k))!important}.p-index .dusk .c{width:calc(400px*var(--k))!important}.p-index .dusk .set{left:calc(-120px*var(--k))!important;width:calc(1000px*var(--k))!important;height:calc(208px*var(--k))!important}.p-index .dusk .bank{height:calc(76px*var(--k))!important}.p-index .dusk .in{width:46%!important}.p-index .dial h3{font-size:calc(36px*var(--k))!important}
+:root{--lg:122px;--lt:14px}.p-index{--lg:164px;--lt:86px}}
+@media(min-width:1101px){.p-centro .pan{height:calc(640px*var(--k)*var(--c))!important}.p-centro .rooms{margin-top:calc(-172px*var(--k)*var(--c))!important;width:calc(1296px*var(--c));margin-left:calc(50vw - 648px*var(--c) - var(--m))!important}
+.p-index .far{height:calc(470px*var(--k))!important}.p-index .far svg{height:100%!important}.p-index .far p{top:calc(312px*var(--k))!important}
+.p-index .dusk{height:auto!important;min-height:calc(860px*var(--k));padding-bottom:calc(260px*var(--k))!important}.p-index .dusk .c{width:calc(680px*var(--k))!important;right:0!important}.p-index .dusk .set{width:calc(1440px*var(--k)*var(--c))!important;height:calc(300px*var(--k)*var(--c))!important}.p-index .dusk .bank{height:calc(130px*var(--k))!important}.p-index .dusk .in{width:46%!important;max-width:590px}
+.p-index .dial h3{font-size:calc(60px*var(--k))!important}
+.p-index .morn{height:auto!important;min-height:calc(850px*var(--k))}}
+/* the path on Home: drawn from 1280 up, a list below */
+@media(min-width:1280px){.p-index .way{zoom:var(--k);left:50%!important;margin-left:-720px}.p-index .log li{left:calc(50vw - 720px*var(--k) + var(--x)*var(--k))!important;top:calc(var(--y)*var(--k))!important}}
+@media(min-width:1101px) and (max-width:1279px){.p-index .way{display:none}.p-index .morn{padding-bottom:64px!important}.p-index .log{margin-top:36px}.p-index .log li{position:relative!important;left:0!important;top:0!important;width:auto!important;padding:0 0 26px 36px}
+.p-index .log b{position:relative;z-index:1}.p-index .log li::before{content:"";position:absolute;left:8px;top:14px;bottom:-14px;border-left:2px solid var(--ink)}.p-index .log .now::before{border-left:3px dotted var(--ink);margin-left:-.5px}
+.p-index .log li::after{content:"";position:absolute;left:2px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--ink)}.p-index .log .now::after{left:-4px;top:1px;width:26px;height:26px;background:#fffdf4;box-shadow:0 0 0 1.5px var(--ink),0 0 34px 16px #fff3c4}.p-index .log .next{padding-bottom:0}.p-index .log .next::before{display:none}}
+/* wider than 1440: the drawing stays in the middle, the scenery reaches the edges */
+@media(min-width:1441px){.hero h1,.hero .mir,.hero .shd{left:calc(50% - 650px)!important}.hero .say{left:calc(50% + 24px)!important}.obj{left:calc(50% + 420px)!important}
+.hero .sc{left:50%!important;margin-left:-720px;transform:scale(var(--c),1);transform-origin:50% var(--H,530px)!important}}
+@media(max-width:700px){
+.halo{zoom:calc(1/var(--k))}
+.hero .sc,.hero .scm{left:50%!important;margin-left:-195px;transform:scale(var(--c),1);transform-origin:50% var(--H,338px)!important}
+.how figure img,.p-sobre .how figure img,.who img,.p-sobre .who img,.pub img,.rm svg{width:100%!important;height:auto!important}.how figure img,.p-sobre .how figure img{aspect-ratio:4/3}
+.p-index .wide{height:calc(420px*var(--k))!important}.p-index .far{height:calc(420px*var(--k))!important}.p-index .far svg{height:100%!important}.p-index .far p{top:calc(304px*var(--k))!important}
+.p-index .dusk .c{width:min(100vw,480px)!important;margin:22px auto 0!important;left:50%;transform:translateX(-50%)}.p-index .dial li{grid-template-columns:calc(186px*var(--k)) 1fr!important}.p-index .dial h3{font-size:calc(42px*var(--k))!important}
+p{max-width:34em}
+.g,.p-index .days .g,.wk{grid-template-columns:repeat(7,minmax(44px,1fr))!important;margin-left:calc((min(100vw,348px) - 348px)/2);margin-right:calc((min(100vw,348px) - 348px)/2)}
+.wk{width:auto!important}.g span,.days span,.p-index .days span,.wk span{width:min(100%,64px)!important;height:auto!important;aspect-ratio:1;margin-inline:auto}}
+@media(min-width:1101px) and (max-width:1440px){.p-centro .rooms{width:auto;margin-left:0!important}}
+/* a very narrow phone: the label stands above its value, so an address never runs out */
+@media(max-width:359px){.reach a,.reach div{grid-template-columns:1fr auto!important;row-gap:0;padding:10px 0}.reach a>:first-child,.reach div>:first-child{grid-column:1/-1}}
+/* Home's night form keeps its drawn proportions on the computer */
+@media(min-width:1101px){.p-index .pick{grid-template-columns:minmax(0,680fr) minmax(0,548fr)!important;column-gap:clamp(48px,calc(-16px + 5.8333vw),68px)!important}}
+/* half-width columns: the title is a statement until 1280; a fixed gap above the choices */
+@media(min-width:701px) and (max-width:1279px){.p-index .pick h2,.p-sobre .who h2{font-size:var(--t-statement)!important}}
+@media(min-width:701px){.p-index .pick .l>p{margin-bottom:32px}}
+/* long words: nothing may push a page sideways */
+.reach a,.reach div{overflow-wrap:anywhere}.reach a>*,.reach div>*{min-width:0}
+h1,h2,h3,.log b,.now b,.sim li,.word li{overflow-wrap:break-word;min-width:0}.rooms li,.else li,.dial li{min-width:0}
+.rooms h3,.else h3,.give h3{hyphens:auto}
+/* a text link next to the language switch keeps clear of it */
+@media(max-width:700px){.say .act .ln{max-width:calc(100% - 100px);text-align:right}}
+/* a photo that is missing or still loading keeps its place */
+main img,section img{background:#42323514}.p-index .wide,.dusk .c{background:none}
+/* choices have one height */
+.what span{min-height:50px!important}@media(max-width:700px){.what span{min-height:48px!important}}
+/* bigger letters: rows wrap, buttons and choices wrap their text, nothing is cut */
+.act,footer .z{flex-wrap:wrap}.btn,.chips span,.what span{white-space:normal!important;max-width:100%}.btn{padding-top:10px;padding-bottom:10px;text-align:center}.chips label,.what label,.tick>*{min-width:0;max-width:100%}.doc p,.doc li,.tick{overflow-wrap:anywhere}
+@media(max-width:700px){.p-index .far{height:calc(304px*var(--k) + max(116px*var(--k),7.2rem))!important}.p-index .dial li{grid-template-columns:minmax(0,calc(186px*var(--k))) minmax(0,1fr)!important}.p-index .goods ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
+.goods h3{hyphens:auto}.dial li *{overflow-wrap:anywhere}
